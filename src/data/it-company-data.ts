@@ -108,7 +108,7 @@ export interface CareerRole {
 }
 
 export const COMPANY: CompanyInfo = {
-  name: "World Builders",
+  name: "World Building",
   monogram: "WB",
   tagline: "IT Solutions & Digital Growth",
   positioning:
@@ -121,7 +121,7 @@ export const COMPANY: CompanyInfo = {
   contactHeading: "Let's Build Something Great Together.",
   contactSubheading:
     "Share your goals, timeline, or technical requirements. Our team reviews every enquiry and responds with clear next steps.",
-  email: "hello@worldbuilders.example",
+  email: "hello@worldbuilding.example",
   phone: "+00 000 000 0000 (Placeholder)",
   address: "Office Address Placeholder, City, Country",
   availability: "Business Hours Placeholder (Mon–Fri)",

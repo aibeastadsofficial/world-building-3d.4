@@ -15,10 +15,10 @@ export function BrandLogo() {
       className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap focus:outline-none"
       aria-label={`${COMPANY.name} Home`}
     >
-      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#c9d0dc]/25 bg-[#090e0b] shadow-[0_0_20px_-6px_rgba(0,230,118,0.55)] transition group-hover:border-[#00e676]/70">
-        <span className="h-2.5 w-2.5 rounded-sm bg-[#00e676] shadow-[0_0_12px_rgba(0,230,118,0.9)] transition-transform duration-300 group-hover:rotate-45" />
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/80 bg-[#E6EEF8] shadow-[5px_5px_12px_#C8D4E6,-5px_-5px_12px_#FFFFFF] transition group-hover:shadow-[inset_3px_3px_7px_#C8D4E6,inset_-3px_-3px_7px_#FFFFFF]">
+        <span className="h-3 w-3 rounded-sm bg-gradient-to-br from-[#8E44AD] to-[#4A6CF7] shadow-[0_2px_8px_rgba(74,108,247,0.45)] transition-transform duration-300 group-hover:rotate-45" />
       </span>
-      <span className="font-display text-sm font-bold tracking-[0.18em] text-[#eef1f7] uppercase sm:text-[15px]">
+      <span className="font-display text-sm font-extrabold tracking-[0.16em] text-[#5A6B82] uppercase sm:text-[15px]">
         {COMPANY.name}
       </span>
     </a>
@@ -40,8 +40,8 @@ export function Navbar({ onStartProject }: NavbarProps) {
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#c9d0dc]/12 bg-black/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-gradient-to-b from-black/90 via-black/50 to-transparent"
+          ? "border-b border-[#C8D4E6]/70 bg-[#E6EEF8]/90 shadow-[0_8px_24px_-12px_rgba(90,107,130,0.22)] backdrop-blur-xl"
+          : "border-b border-transparent bg-gradient-to-b from-[#E6EEF8]/95 via-[#E6EEF8]/75 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -55,7 +55,7 @@ export function Navbar({ onStartProject }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className="text-[11px] font-semibold tracking-[0.16em] text-[#c9d0dc] uppercase transition-colors hover:text-[#4df59b]"
+              className="text-[11px] font-bold tracking-[0.16em] text-[#5A6B82] uppercase transition-colors hover:text-[#4A6CF7]"
             >
               {item.label}
             </a>
@@ -75,7 +75,7 @@ export function Navbar({ onStartProject }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c9d0dc]/20 bg-[#090e0b]/80 text-[#eef1f7] transition hover:border-[#00e676]/60 lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/80 bg-[#E6EEF8] text-[#5A6B82] shadow-[5px_5px_12px_#C8D4E6,-5px_-5px_12px_#FFFFFF] transition hover:text-[#4A6CF7] lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -85,14 +85,14 @@ export function Navbar({ onStartProject }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-[#c9d0dc]/14 bg-black/95 px-5 pt-2 pb-6 backdrop-blur-2xl lg:hidden">
+        <div className="border-b border-[#C8D4E6]/80 bg-[#E6EEF8]/98 px-5 pt-2 pb-6 shadow-[0_14px_30px_-14px_rgba(90,107,130,0.28)] backdrop-blur-2xl lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#c9d0dc] uppercase transition hover:bg-white/5 hover:text-[#4df59b]"
+                className="rounded-xl px-3 py-2.5 text-xs font-bold tracking-[0.14em] text-[#5A6B82] uppercase transition hover:bg-white/50 hover:text-[#4A6CF7]"
               >
                 {item.label}
               </a>

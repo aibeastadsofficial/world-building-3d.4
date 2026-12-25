@@ -311,60 +311,87 @@ select.glass-input {
 }
 
 /* =====================================================================
-   WORLD BUILDERS DARK 3D THEME — BLACK, SILVER & ELECTRIC GREEN
-   Scoped under .it-theme so existing Attendance Hub routes remain intact.
+   WORLD BUILDING NEUMORPHIC DESIGN SYSTEM
+   Card Surface:       #E6EEF8  rgb(230, 238, 248)  Alice Blue / Ice White
+   Neumorphic Shadow:  #C8D4E6  rgb(200, 212, 230)  Periwinkle Gray
+   Primary Headings:   #5A6B82  rgb(90, 107, 130)   Slate Navy
+   Secondary Labels:   #8FA0B5  rgb(143, 160, 181)  Cool Gray Blue
+   Progress Ring Top:  #8E44AD  rgb(142, 68, 173)   Electric Violet / Amethyst
+   Progress Ring Bot:  #4A6CF7  rgb(74, 108, 247)   Dodger Blue / Periwinkle
+   Relax Bar:          #00A8E8  rgb(0, 168, 232)    Bright Cyan / Cerulean
+   Strength Bar:       #F5A623  rgb(245, 166, 35)   Warm Amber / Marigold
+   Stretch Bar:        #E84393  rgb(232, 67, 147)   Hot Pink / Neon Rose
    ===================================================================== */
 
-.it-theme {
-  --it-black: #000000;
-  --it-obsidian: #050806;
-  --it-surface: #0a0f0c;
-  --it-surface-elevated: #101713;
-  --it-accent: #00e676;
-  --it-accent-bright: #4df59b;
-  --it-accent-deep: #059669;
-  --it-accent-glow: rgba(0, 230, 118, 0.3);
-  --it-silver-bright: #eef1f7;
-  --it-silver: #c9d0dc;
-  --it-silver-muted: #98a2b3;
-  --it-silver-subtle: #667085;
-  --it-border: rgba(201, 208, 220, 0.14);
-  --it-border-strong: rgba(201, 208, 220, 0.28);
+.neu-raised {
+  background: #e6eef8;
+  box-shadow:
+    8px 8px 18px #c8d4e6,
+    -8px -8px 18px #ffffff;
+}
 
-  background-color: var(--it-black);
-  color: var(--it-silver-bright);
+.neu-pressed {
+  background: #e6eef8;
+  box-shadow:
+    inset 4px 4px 9px #c8d4e6,
+    inset -4px -4px 9px #ffffff;
+}
+
+.neu-track {
+  border-radius: 9999px;
+  background: #e6eef8;
+  box-shadow:
+    inset 3px 3px 6px #c8d4e6,
+    inset -3px -3px 6px #ffffff;
+}
+
+.it-theme {
+  --it-surface: #e6eef8;
+  --it-shadow: #c8d4e6;
+  --it-highlight: #ffffff;
+  --it-heading: #5a6b82;
+  --it-label: #8fa0b5;
+  --it-violet: #8e44ad;
+  --it-blue: #4a6cf7;
+  --it-cyan: #00a8e8;
+  --it-amber: #f5a623;
+  --it-pink: #e84393;
+
+  background-color: var(--it-surface);
+  color: var(--it-heading);
   min-height: 100vh;
 }
 
 .it-theme ::selection {
-  background: rgba(0, 230, 118, 0.32);
-  color: #ffffff;
+  background: rgba(74, 108, 247, 0.22);
+  color: #5a6b82;
 }
 
-/* Subtle architectural grid inspired by the 3D landing reference */
+/* Subtle architectural grid tuned for soft Alice Blue canvas */
 .it-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(201, 208, 220, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 208, 220, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(143, 160, 181, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 160, 181, 0.16) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Metallic electric silver headline sheen */
+/* Primary Slate Navy headline sheen */
 .it-silver-text {
-  background: linear-gradient(180deg, #ffffff 0%, #dbe0ea 48%, #8f98a9 100%);
+  background: linear-gradient(180deg, #5a6b82 0%, #6a7d96 55%, #8fa0b5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Signature Electric Violet → Dodger Blue accent headline */
 .it-pink-silver-text {
-  background: linear-gradient(95deg, #00e676 0%, #69f0ae 44%, #eef1f7 100%);
+  background: linear-gradient(95deg, #8e44ad 0%, #4a6cf7 62%, #00a8e8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Signature green + silver glowing pill eyebrow matching reference */
+/* Signature glowing violet + periwinkle pill eyebrow */
 .it-eyebrow-pill {
   position: relative;
   display: inline-flex;
@@ -374,14 +401,14 @@ select.glass-input {
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(0, 230, 118, 0.9) 0%,
-    rgba(201, 208, 220, 0.55) 50%,
-    rgba(0, 230, 118, 0.9) 100%
+    #8e44ad 0%,
+    #4a6cf7 50%,
+    #8e44ad 100%
   );
   background-size: 200% 100%;
   box-shadow:
-    0 0 24px -6px rgba(0, 230, 118, 0.5),
-    0 0 12px -4px rgba(201, 208, 220, 0.25);
+    6px 6px 14px #c8d4e6,
+    -5px -5px 14px #ffffff;
   animation: it-shimmer-border 6s linear infinite;
 }
 
@@ -390,13 +417,13 @@ select.glass-input {
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: #040705;
+  background: #e6eef8;
   padding: 0.42rem 1.05rem;
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #eef1f7;
+  color: #5a6b82;
 }
 
 @keyframes it-shimmer-border {
@@ -408,13 +435,13 @@ select.glass-input {
   }
 }
 
-/* Obsidian card with subtle silver border and green hover edge */
+/* Raised Alice Blue neumorphic card with Periwinkle Gray bevel shadow */
 .it-card {
-  background: linear-gradient(155deg, rgba(16, 22, 19, 0.88) 0%, rgba(6, 9, 7, 0.96) 100%);
-  border: 1px solid rgba(201, 208, 220, 0.14);
+  background: #e6eef8;
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 20px 50px -28px rgba(0, 0, 0, 0.95);
+    9px 9px 20px #c8d4e6,
+    -9px -9px 20px #ffffff;
   transition:
     border-color 0.25s ease,
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -422,15 +449,14 @@ select.glass-input {
 }
 
 .it-card:hover {
-  border-color: rgba(0, 230, 118, 0.45);
+  border-color: rgba(74, 108, 247, 0.35);
   transform: translateY(-3px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 24px 60px -24px rgba(0, 230, 118, 0.2),
-    0 12px 30px -18px rgba(0, 0, 0, 0.95);
+    12px 12px 26px #c8d4e6,
+    -12px -12px 26px #ffffff;
 }
 
-/* Primary Silver & Green pill buttons */
+/* Neumorphic buttons matching exact palette */
 @layer components {
   .it-btn-silver {
     display: inline-flex;
@@ -438,39 +464,44 @@ select.glass-input {
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: linear-gradient(180deg, #f4f6fb 0%, #cdd3df 100%);
-    color: #000000;
+    background: linear-gradient(135deg, #8e44ad 0%, #4a6cf7 100%);
+    color: #ffffff;
     font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     box-shadow:
-      0 0 0 0 rgba(0, 230, 118, 0),
-      0 8px 24px -10px rgba(238, 241, 247, 0.45);
+      6px 6px 14px #c8d4e6,
+      -4px -4px 12px #ffffff,
+      0 8px 18px -8px rgba(74, 108, 247, 0.52);
     transition:
       transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.2s ease,
-      background 0.2s ease;
+      filter 0.2s ease;
   }
 
   .it-btn-silver:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #e4e8f0 100%);
+    filter: brightness(1.06);
     transform: translateY(-1px);
     box-shadow:
-      0 0 24px -6px rgba(0, 230, 118, 0.48),
-      0 12px 28px -10px rgba(255, 255, 255, 0.35);
+      8px 8px 18px #c8d4e6,
+      -5px -5px 14px #ffffff,
+      0 10px 22px -6px rgba(142, 68, 173, 0.45);
   }
 
-  /* Accent Electric Green pill button */
+  /* Primary Violet-to-Blue gradient pill button */
   .it-btn-pink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #00e676 0%, #059669 100%);
-    color: #02120a;
+    background: linear-gradient(135deg, #8e44ad 0%, #4a6cf7 100%);
+    color: #ffffff;
     font-weight: 700;
-    border: 1px solid rgba(110, 231, 183, 0.6);
-    box-shadow: 0 10px 28px -8px rgba(0, 230, 118, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+      6px 6px 16px #c8d4e6,
+      -4px -4px 12px #ffffff,
+      0 10px 24px -8px rgba(74, 108, 247, 0.5);
     transition:
       transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.2s ease,
@@ -478,22 +509,28 @@ select.glass-input {
   }
 
   .it-btn-pink:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.07);
     transform: translateY(-1px);
-    box-shadow: 0 14px 34px -8px rgba(0, 230, 118, 0.68);
+    box-shadow:
+      8px 8px 20px #c8d4e6,
+      -6px -6px 14px #ffffff,
+      0 14px 28px -8px rgba(142, 68, 173, 0.5);
   }
 
-  /* Outline obsidian pill button (matching reference left CTA) */
+  /* Soft raised Alice Blue outline pill button */
   .it-btn-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: rgba(6, 10, 8, 0.85);
-    color: #eef1f7;
-    font-weight: 600;
-    border: 1px solid rgba(201, 208, 220, 0.24);
+    background: #e6eef8;
+    color: #5a6b82;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      6px 6px 14px #c8d4e6,
+      -6px -6px 14px #ffffff;
     transition:
       border-color 0.2s ease,
       color 0.2s ease,
@@ -502,22 +539,27 @@ select.glass-input {
   }
 
   .it-btn-outline:hover {
-    border-color: rgba(0, 230, 118, 0.72);
-    color: #ffffff;
-    box-shadow: 0 0 22px -8px rgba(0, 230, 118, 0.5);
+    border-color: rgba(74, 108, 247, 0.4);
+    color: #4a6cf7;
+    box-shadow:
+      8px 8px 18px #c8d4e6,
+      -8px -8px 18px #ffffff;
     transform: translateY(-1px);
   }
 }
 
-/* Dark input styling matching Black / Silver / Green focus */
+/* Soft recessed neumorphic input styling */
 .it-input {
   width: 100%;
   border-radius: 0.875rem;
-  background: rgba(6, 10, 8, 0.9);
-  border: 1px solid rgba(201, 208, 220, 0.18);
-  color: #eef1f7;
+  background: #e6eef8;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #5a6b82;
   padding: 0.78rem 0.95rem;
   font-size: 0.9rem;
+  box-shadow:
+    inset 4px 4px 9px #c8d4e6,
+    inset -4px -4px 9px #ffffff;
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease,
@@ -525,18 +567,21 @@ select.glass-input {
 }
 
 .it-input::placeholder {
-  color: #667085;
+  color: #8fa0b5;
 }
 
 .it-input:hover {
-  border-color: rgba(201, 208, 220, 0.34);
+  border-color: rgba(74, 108, 247, 0.35);
 }
 
 .it-input:focus {
   outline: none;
-  border-color: #00e676;
-  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.18);
-  background: #060b08;
+  border-color: #4a6cf7;
+  box-shadow:
+    inset 4px 4px 9px #c8d4e6,
+    inset -4px -4px 9px #ffffff,
+    0 0 0 3px rgba(74, 108, 247, 0.18);
+  background: #e6eef8;
 }
 
 select.it-input {
@@ -551,15 +596,14 @@ select.it-input::-ms-expand {
 }
 
 select.it-input option {
-  background: #0b0b10;
-  color: #eef1f7;
+  background: #e6eef8;
+  color: #5a6b82;
 }
 
-/* 3D depth mask to blend studio render seamlessly into pure #000000 */
+/* Soft edge mask to blend the 3D render seamlessly into #E6EEF8 */
 .it-hero-mask {
-  filter: contrast(1.06) brightness(1.02);
-  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 50%, transparent 92%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 50%, transparent 92%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 96%);
 }
 
 /* Scroll smooth behavior for anchor links */

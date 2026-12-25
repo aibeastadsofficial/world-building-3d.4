@@ -18,11 +18,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "World Builders — IT Solutions, Software Development & Digital Growth",
+  title: "World Building — IT Solutions, Software Development & Digital Growth",
   description:
     "We transform ideas into powerful digital experiences through website development, mobile app development, custom software solutions, search engine optimization (SEO), and digital marketing.",
   keywords: [
-    "World Builders",
+    "World Building",
     "IT services company",
     "website development",
     "mobile app development",
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: "World Builders — Building Digital Solutions. Empowering Business Growth.",
+    title: "World Building — Building Digital Solutions. Empowering Business Growth.",
     description:
       "IT solutions and digital growth partner offering website development, mobile applications, custom software, SEO, and digital marketing.",
-    siteName: "World Builders",
+    siteName: "World Building",
   },
   twitter: {
     card: "summary_large_image",
-    title: "World Builders — Building Digital Solutions. Empowering Business Growth.",
+    title: "World Building — Building Digital Solutions. Empowering Business Growth.",
     description:
       "Website development, mobile app development, custom software solutions, SEO, and digital marketing.",
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#E6EEF8",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,14 +65,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${plusJakarta.variable} ${inter.variable} bg-black text-[#eef1f7] antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} bg-[#E6EEF8] text-[#5A6B82] antialiased`}
       >
         {children}
         <Toaster
           position="bottom-right"
           toastOptions={{
             className:
-              "rounded-2xl border border-[#c9d0dc]/20 bg-[#0b0b10] text-[#eef1f7] shadow-2xl font-medium text-sm",
+              "rounded-2xl border border-white/80 bg-[#E6EEF8] text-[#5A6B82] shadow-[8px_8px_18px_#C8D4E6,-8px_-8px_18px_#FFFFFF] font-medium text-sm",
           }}
         />
       </body>

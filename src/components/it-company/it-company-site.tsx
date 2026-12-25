@@ -27,7 +27,7 @@ export function ITCompanySite() {
   }
 
   return (
-    <div className="it-theme relative selection:bg-[#00e676]/35 selection:text-white">
+    <div className="it-theme relative selection:bg-[#4A6CF7]/20 selection:text-[#5A6B82]">
       <Navbar onStartProject={() => scrollToContactWithService()} />
 
       <main>
