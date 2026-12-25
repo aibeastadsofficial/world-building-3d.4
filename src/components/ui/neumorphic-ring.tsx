@@ -16,6 +16,7 @@ export function NeumorphicProgressRing({
   label,
   sublabel,
   className,
+  variant = "default",
 }: {
   /** Percentage 0..100 */
   value: number;
@@ -24,8 +25,10 @@ export function NeumorphicProgressRing({
   label?: string;
   sublabel?: string;
   className?: string;
+  variant?: "default" | "wine";
 }) {
   const gradId = useId();
+  const isWine = variant === "wine";
   const clamped = Math.min(100, Math.max(0, value));
   const r = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * r;
@@ -34,7 +37,9 @@ export function NeumorphicProgressRing({
   return (
     <div
       className={cn(
-        "relative inline-grid shrink-0 place-items-center rounded-full bg-[#E6EEF8] shadow-[8px_8px_18px_#C8D4E6,-8px_-8px_18px_#FFFFFF]",
+        isWine
+          ? "relative inline-grid shrink-0 place-items-center rounded-full bg-[#F8ECEF] shadow-[8px_8px_18px_#DFC5CC,-8px_-8px_18px_#FFFFFF]"
+          : "relative inline-grid shrink-0 place-items-center rounded-full bg-[#E6EEF8] shadow-[8px_8px_18px_#C8D4E6,-8px_-8px_18px_#FFFFFF]",
         className,
       )}
       style={{ width: size, height: size }}
@@ -47,7 +52,11 @@ export function NeumorphicProgressRing({
       {/* Inner recessed well */}
       <span
         aria-hidden="true"
-        className="absolute rounded-full bg-[#E6EEF8] shadow-[inset_4px_4px_9px_#C8D4E6,inset_-4px_-4px_9px_#FFFFFF]"
+        className={
+          isWine
+            ? "absolute rounded-full bg-[#F5E5E9] shadow-[inset_4px_4px_9px_#DFC5CC,inset_-4px_-4px_9px_#FFFFFF]"
+            : "absolute rounded-full bg-[#E6EEF8] shadow-[inset_4px_4px_9px_#C8D4E6,inset_-4px_-4px_9px_#FFFFFF]"
+        }
         style={{
           width: size - strokeWidth * 2.5,
           height: size - strokeWidth * 2.5,
@@ -62,10 +71,9 @@ export function NeumorphicProgressRing({
         aria-hidden="true"
       >
         <defs>
-          {/* Top (#8E44AD) to Bottom (#4A6CF7) in visual coordinates */}
           <linearGradient id={gradId} x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#8E44AD" />
-            <stop offset="100%" stopColor="#4A6CF7" />
+            <stop offset="0%" stopColor={isWine ? "#3E0819" : "#8E44AD"} />
+            <stop offset="100%" stopColor={isWine ? "#B04868" : "#4A6CF7"} />
           </linearGradient>
         </defs>
         <circle
@@ -73,8 +81,8 @@ export function NeumorphicProgressRing({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="#C8D4E6"
-          strokeOpacity="0.45"
+          stroke={isWine ? "#DFC5CC" : "#C8D4E6"}
+          strokeOpacity="0.55"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -94,14 +102,20 @@ export function NeumorphicProgressRing({
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
         <span
           className={cn(
-            "font-display font-bold text-[#5A6B82]",
+            "font-display font-bold",
+            isWine ? "text-[#3B101E]" : "text-[#5A6B82]",
             size < 72 ? "text-xs" : size < 96 ? "text-base" : "text-lg",
           )}
         >
           {label ?? `${Math.round(clamped)}%`}
         </span>
         {sublabel ? (
-          <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#8FA0B5]">
+          <span
+            className={cn(
+              "mt-1 text-[9px] font-bold uppercase tracking-[0.12em]",
+              isWine ? "text-[#8C6472]" : "text-[#8FA0B5]",
+            )}
+          >
             {sublabel}
           </span>
         ) : null}
@@ -118,12 +132,18 @@ const BAR_COLOR: Record<MetricBarTone, string> = {
   stretch: "#E84393",
 };
 
+const WINE_BAR_COLOR: Record<MetricBarTone, string> = {
+  relax: "#5B1028",
+  strength: "#862343",
+  stretch: "#B84A6B",
+};
+
 /**
  * Neumorphic metric bar with recessed track (#E6EEF8 + #C8D4E6 inset shadow)
  * and semantic bar fill:
- *  - relax:    #00A8E8 (Bright Cyan / Cerulean)
- *  - strength: #F5A623 (Warm Amber / Marigold)
- *  - stretch:  #E84393 (Hot Pink / Neon Rose)
+ *  - relax:    #00A8E8 (or #5B1028 in wine variant)
+ *  - strength: #F5A623 (or #862343 in wine variant)
+ *  - stretch:  #E84393 (or #B84A6B in wine variant)
  */
 export function NeumorphicMetricBar({
   label,
@@ -131,21 +151,26 @@ export function NeumorphicMetricBar({
   percent,
   tone,
   className,
+  variant = "default",
 }: {
   label: string;
   valueLabel?: string;
   percent: number;
   tone: MetricBarTone;
   className?: string;
+  variant?: "default" | "wine";
 }) {
+  const isWine = variant === "wine";
   const clamped = Math.min(100, Math.max(0, percent));
-  const color = BAR_COLOR[tone];
+  const color = isWine ? WINE_BAR_COLOR[tone] : BAR_COLOR[tone];
 
   return (
     <div className={cn("space-y-1.5", className)}>
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-[#5A6B82]">{label}</span>
-        <span className="font-mono-hc text-[11px] font-semibold text-[#8FA0B5]">
+        <span className={cn("font-semibold", isWine ? "text-[#3B101E]" : "text-[#5A6B82]")}>
+          {label}
+        </span>
+        <span className={cn("font-mono-hc text-[11px] font-semibold", isWine ? "text-[#8C6472]" : "text-[#8FA0B5]")}>
           {valueLabel ?? `${Math.round(clamped)}%`}
         </span>
       </div>

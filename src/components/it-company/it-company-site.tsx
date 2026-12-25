@@ -26,8 +26,30 @@ export function ITCompanySite() {
     }
   }
 
+  function handleRipplePointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+      ".it-btn-silver, .it-btn-pink, .it-btn-outline, .it-btn-chip"
+    );
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+    ripple.className = "it-btn-ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - rect.left}px`;
+    ripple.style.top = `${e.clientY - rect.top}px`;
+    target.appendChild(ripple);
+    window.setTimeout(() => ripple.remove(), 650);
+  }
+
   return (
-    <div className="it-theme relative selection:bg-[#4A6CF7]/20 selection:text-[#5A6B82]">
+    <div
+      onPointerDown={handleRipplePointerDown}
+      className="it-theme relative selection:bg-[#5B1028]/20 selection:text-[#3B101E]"
+    >
       <Navbar onStartProject={() => scrollToContactWithService()} />
 
       <main>

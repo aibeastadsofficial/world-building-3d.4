@@ -5,34 +5,34 @@ import { motion } from "framer-motion";
 import { PROCESS_STEPS } from "@/data/it-company-data";
 
 const STEP_COLORS = [
-  "#00A8E8",
-  "#4A6CF7",
-  "#8E44AD",
-  "#F5A623",
-  "#E84393",
-  "#4A6CF7",
+  "#5B1028",
+  "#7D1E3A",
+  "#9E2F54",
+  "#B84A6B",
+  "#3E0819",
+  "#7D1E3A",
 ];
 
 export function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative border-t border-[#C8D4E6]/75 bg-[#E6EEF8] py-20 sm:py-24"
+      className="relative border-t border-[#DFC5CC]/80 bg-[#F5E5E9]/70 py-20 sm:py-24"
     >
       <div
-        className="pointer-events-none absolute right-0 bottom-0 h-[320px] w-[420px] rounded-full bg-[#8E44AD]/8 blur-[140px]"
+        className="pointer-events-none absolute right-0 bottom-0 h-[320px] w-[420px] rounded-full bg-[#5B1028]/8 blur-[140px]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-14 max-w-2xl">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-[#8FA0B5] uppercase">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-[#8C6472] uppercase">
             Our Process
           </p>
-          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#5A6B82] sm:text-4xl">
+          <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#3B101E] sm:text-4xl">
             From First Conversation to Ongoing Support
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#8FA0B5]">
+          <p className="mt-4 text-sm leading-relaxed text-[#5E3845]">
             A structured six-step workflow that keeps scope clear, design focused,
             code maintainable, and post-launch growth measurable.
           </p>
@@ -61,24 +61,24 @@ export function ProcessSection() {
                     <span
                       className="mx-4 h-px flex-1"
                       style={{
-                        background: `linear-gradient(90deg, ${accent}80, #C8D4E6)`,
+                        background: `linear-gradient(90deg, ${accent}80, #DFC5CC)`,
                       }}
                     />
-                    <span className="text-[10px] font-bold tracking-[0.16em] text-[#8FA0B5] uppercase">
+                    <span className="text-[10px] font-bold tracking-[0.16em] text-[#8C6472] uppercase">
                       Phase
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg font-bold text-[#5A6B82]">
+                  <h3 className="font-display text-lg font-bold text-[#3B101E]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#8FA0B5]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5E3845]">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#C8D4E6] pt-3.5 text-[11px] font-semibold text-[#5A6B82]">
-                  <span className="text-[#8FA0B5]">Deliverable: </span>
+                <div className="mt-6 border-t border-[#DFC5CC] pt-3.5 text-[11px] font-semibold text-[#3B101E]">
+                  <span className="text-[#8C6472]">Deliverable: </span>
                   {item.output}
                 </div>
               </motion.div>

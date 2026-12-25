@@ -30,11 +30,11 @@ const SERVICE_ICONS = {
 };
 
 const SERVICE_ACCENTS = [
-  "#00A8E8", // Bright Cyan / Cerulean
-  "#E84393", // Hot Pink / Neon Rose
-  "#F5A623", // Warm Amber / Marigold
-  "#4A6CF7", // Dodger Blue / Periwinkle
-  "#8E44AD", // Electric Violet / Amethyst
+  "#5B1028", // Deep Wine
+  "#9E2F54", // Berry Wine
+  "#7D1E3A", // Plum Merlot
+  "#C05A78", // Dusty Blush Rose
+  "#3E0819", // Oxblood Wine
 ];
 
 interface ServicesSectionProps {
@@ -49,24 +49,24 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="relative border-t border-[#C8D4E6]/75 bg-[#E6EEF8] py-20 sm:py-24"
+      className="relative border-t border-[#DFC5CC]/80 bg-[#F8ECEF] py-20 sm:py-24"
     >
       <div
-        className="pointer-events-none absolute top-0 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full bg-[#4A6CF7]/8 blur-[130px]"
+        className="pointer-events-none absolute top-0 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full bg-[#B04868]/10 blur-[130px]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#8FA0B5] uppercase">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#8C6472] uppercase">
               Our Services
             </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#5A6B82] sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#3B101E] sm:text-4xl lg:text-[2.65rem]">
               Five Core Digital Services Under One Roof
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8FA0B5]">
+          <p className="max-w-md text-sm leading-relaxed text-[#5E3845]">
             From launching responsive websites and mobile apps to building custom
             business software and driving search and paid-media growth.
           </p>
@@ -96,15 +96,15 @@ export function ServicesSection({
                     >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#8FA0B5]">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#8C6472]">
                       {service.index}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-xl font-bold tracking-tight text-[#5A6B82]">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-[#3B101E]">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#8FA0B5]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5E3845]">
                     {service.description}
                   </p>
 
@@ -112,7 +112,7 @@ export function ServicesSection({
                     {service.features.slice(0, idx < 3 ? 4 : 6).map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-2 text-xs font-medium text-[#5A6B82]"
+                        className="flex items-start gap-2 text-xs font-medium text-[#3B101E]"
                       >
                         <Check
                           className="mt-0.5 h-3.5 w-3.5 shrink-0"
@@ -124,27 +124,27 @@ export function ServicesSection({
                   </ul>
                 </div>
 
-                <div className="mt-7 border-t border-[#C8D4E6] pt-5">
-                  <p className="mb-4 text-xs leading-relaxed text-[#8FA0B5]">
-                    <span className="font-bold text-[#5A6B82]">Key benefit: </span>
+                <div className="mt-7 border-t border-[#DFC5CC] pt-5">
+                  <p className="mb-4 text-xs leading-relaxed text-[#5E3845]">
+                    <span className="font-bold text-[#3B101E]">Key benefit: </span>
                     {service.benefits[0]}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveService(service)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#5A6B82] transition hover:text-[#4A6CF7]"
+                      className="group/link inline-flex items-center gap-1 text-xs font-bold text-[#5E3845] transition hover:text-[#5B1028]"
                     >
                       View details
-                      <ChevronRight className="h-3.5 w-3.5" />
+                      <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onSelectServiceForEnquiry(service.title)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-[#E6EEF8] px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#5A6B82] shadow-[4px_4px_10px_#C8D4E6,-4px_-4px_10px_#FFFFFF] transition hover:text-[#4A6CF7]"
+                      className="it-btn-chip inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-[#FCF4F6] px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-[#5B1028] shadow-[4px_4px_10px_#DFC5CC,-4px_-4px_10px_#FFFFFF] hover:bg-[#5B1028] hover:text-[#FFF6F8]"
                     >
                       {service.ctaLabel}
-                      <ArrowRight className="h-3 w-3" style={{ color: accent }} />
+                      <ArrowRight className="h-3 w-3" />
                     </button>
                   </div>
                 </div>
@@ -159,33 +159,33 @@ export function ServicesSection({
         open={Boolean(activeService)}
         onOpenChange={(open) => !open && setActiveService(null)}
       >
-        <DialogContent className="max-h-[88vh] sm:max-w-2xl overflow-y-auto rounded-3xl border border-white/80 bg-[#E6EEF8] p-6 text-[#5A6B82] shadow-[16px_16px_36px_#C8D4E6,-14px_-14px_32px_#FFFFFF] sm:p-8">
+        <DialogContent className="max-h-[88vh] sm:max-w-2xl overflow-y-auto rounded-3xl border border-white/85 bg-[#FCF4F6] p-6 text-[#3B101E] shadow-[16px_16px_36px_#DFC5CC,-14px_-14px_32px_#FFFFFF] sm:p-8">
           {activeService && (
             <>
               <DialogHeader>
-                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#4A6CF7] uppercase">
+                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#7D1E3A] uppercase">
                   <span>Service {activeService.index}</span>
                 </div>
-                <DialogTitle className="font-display text-2xl font-extrabold text-[#5A6B82]">
+                <DialogTitle className="font-display text-2xl font-extrabold text-[#3B101E]">
                   {activeService.title}
                 </DialogTitle>
-                <DialogDescription className="text-sm leading-relaxed text-[#8FA0B5]">
+                <DialogDescription className="text-sm leading-relaxed text-[#5E3845]">
                   {activeService.description}
                 </DialogDescription>
               </DialogHeader>
 
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div className="neu-pressed rounded-2xl p-4">
-                  <h4 className="mb-3 text-[11px] font-bold tracking-[0.18em] text-[#5A6B82] uppercase">
+                  <h4 className="mb-3 text-[11px] font-bold tracking-[0.18em] text-[#3B101E] uppercase">
                     Key Features
                   </h4>
                   <ul className="space-y-2">
                     {activeService.features.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-xs font-medium text-[#5A6B82]"
+                        className="flex items-start gap-2 text-xs font-medium text-[#3B101E]"
                       >
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4A6CF7]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5B1028]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -194,16 +194,16 @@ export function ServicesSection({
 
                 <div className="space-y-4">
                   <div className="neu-pressed rounded-2xl p-4">
-                    <h4 className="mb-2.5 text-[11px] font-bold tracking-[0.18em] text-[#8E44AD] uppercase">
+                    <h4 className="mb-2.5 text-[11px] font-bold tracking-[0.18em] text-[#7D1E3A] uppercase">
                       Business Benefits
                     </h4>
                     <ul className="space-y-2">
                       {activeService.benefits.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-xs text-[#5A6B82]"
+                          className="flex items-start gap-2 text-xs text-[#3B101E]"
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00A8E8]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B04868]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -211,12 +211,12 @@ export function ServicesSection({
                   </div>
 
                   <div className="neu-pressed rounded-2xl p-4">
-                    <h4 className="mb-2.5 text-[11px] font-bold tracking-[0.18em] text-[#5A6B82] uppercase">
+                    <h4 className="mb-2.5 text-[11px] font-bold tracking-[0.18em] text-[#3B101E] uppercase">
                       Typical Deliverables
                     </h4>
                     <ul className="space-y-1.5">
                       {activeService.deliverables.map((item) => (
-                        <li key={item} className="text-xs text-[#8FA0B5]">
+                        <li key={item} className="text-xs text-[#5E3845]">
                           • {item}
                         </li>
                       ))}
@@ -225,7 +225,7 @@ export function ServicesSection({
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-[#C8D4E6] pt-5">
+              <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-[#DFC5CC] pt-5">
                 <button
                   type="button"
                   onClick={() => setActiveService(null)}

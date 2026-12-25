@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E6EEF8",
+  themeColor: "#5B1028",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,14 +65,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${plusJakarta.variable} ${inter.variable} bg-[#E6EEF8] text-[#5A6B82] antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} bg-[#F8ECEF] text-[#3B101E] antialiased`}
       >
         {children}
         <Toaster
           position="bottom-right"
           toastOptions={{
             className:
-              "rounded-2xl border border-white/80 bg-[#E6EEF8] text-[#5A6B82] shadow-[8px_8px_18px_#C8D4E6,-8px_-8px_18px_#FFFFFF] font-medium text-sm",
+              "rounded-2xl border border-white/80 bg-[#FCF4F6] text-[#3B101E] shadow-[8px_8px_18px_#DFC5CC,-8px_-8px_18px_#FFFFFF] font-medium text-sm",
           }}
         />
       </body>

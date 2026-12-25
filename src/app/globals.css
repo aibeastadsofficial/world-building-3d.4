@@ -311,87 +311,92 @@ select.glass-input {
 }
 
 /* =====================================================================
-   WORLD BUILDING NEUMORPHIC DESIGN SYSTEM
-   Card Surface:       #E6EEF8  rgb(230, 238, 248)  Alice Blue / Ice White
-   Neumorphic Shadow:  #C8D4E6  rgb(200, 212, 230)  Periwinkle Gray
-   Primary Headings:   #5A6B82  rgb(90, 107, 130)   Slate Navy
-   Secondary Labels:   #8FA0B5  rgb(143, 160, 181)  Cool Gray Blue
-   Progress Ring Top:  #8E44AD  rgb(142, 68, 173)   Electric Violet / Amethyst
-   Progress Ring Bot:  #4A6CF7  rgb(74, 108, 247)   Dodger Blue / Periwinkle
-   Relax Bar:          #00A8E8  rgb(0, 168, 232)    Bright Cyan / Cerulean
-   Strength Bar:       #F5A623  rgb(245, 166, 35)   Warm Amber / Marigold
-   Stretch Bar:        #E84393  rgb(232, 67, 147)   Hot Pink / Neon Rose
+   WORLD BUILDING — BLUSH & DEEP WINE NEUMORPHIC DESIGN SYSTEM
+   Blush Canvas:       #F8ECEF  Soft Silk Blush
+   Elevated Surface:   #FCF4F6  Luminous Blush Pearl
+   Recessed / Well:    #F1DDE2  Warm Petal Blush
+   Shadow Tint:        #DFC5CC  Dusty Rose Mauve
+   Primary Headings:   #3B101E  Deep Wine Espresso
+   Body Copy:          #5E3845  Muted Plum Slate
+   Secondary Labels:   #8C6472  Dusty Mauve Taupe
+   Deep Wine Primary:  #5B1028  Burgundy / Deep Wine
+   Velvet Merlot:      #7D1E3A  Plum Merlot Wine
+   Oxblood Depth:      #3E0819  Dark Wine Hover
+   Rose Accent:        #B04868  Warm Rosewood Blush
    ===================================================================== */
 
 .neu-raised {
-  background: #e6eef8;
+  background: #f8ecef;
   box-shadow:
-    8px 8px 18px #c8d4e6,
+    8px 8px 18px #dfc5cc,
     -8px -8px 18px #ffffff;
 }
 
 .neu-pressed {
-  background: #e6eef8;
+  background: #f5e5e9;
   box-shadow:
-    inset 4px 4px 9px #c8d4e6,
+    inset 4px 4px 9px #dfc5cc,
     inset -4px -4px 9px #ffffff;
 }
 
 .neu-track {
   border-radius: 9999px;
-  background: #e6eef8;
+  background: #f1dde2;
   box-shadow:
-    inset 3px 3px 6px #c8d4e6,
+    inset 3px 3px 6px #d7bac3,
     inset -3px -3px 6px #ffffff;
 }
 
 .it-theme {
-  --it-surface: #e6eef8;
-  --it-shadow: #c8d4e6;
+  --it-surface: #f8ecef;
+  --it-surface-elevated: #fcf4f6;
+  --it-surface-pressed: #f1dde2;
+  --it-shadow: #dfc5cc;
   --it-highlight: #ffffff;
-  --it-heading: #5a6b82;
-  --it-label: #8fa0b5;
-  --it-violet: #8e44ad;
-  --it-blue: #4a6cf7;
-  --it-cyan: #00a8e8;
-  --it-amber: #f5a623;
-  --it-pink: #e84393;
+  --it-heading: #3b101e;
+  --it-body: #5e3845;
+  --it-label: #8c6472;
+  --it-wine: #5b1028;
+  --it-wine-deep: #3e0819;
+  --it-merlot: #7d1e3a;
+  --it-rose: #b04868;
+  --it-blush: #efc8d3;
 
-  background-color: var(--it-surface);
+  background: linear-gradient(180deg, #faf0f2 0%, #f8ecef 48%, #f3e2e7 100%);
   color: var(--it-heading);
   min-height: 100vh;
 }
 
 .it-theme ::selection {
-  background: rgba(74, 108, 247, 0.22);
-  color: #5a6b82;
+  background: rgba(91, 16, 40, 0.2);
+  color: #3b101e;
 }
 
-/* Subtle architectural grid tuned for soft Alice Blue canvas */
+/* Subtle architectural grid tuned for soft blush canvas */
 .it-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(143, 160, 181, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(143, 160, 181, 0.16) 1px, transparent 1px);
+    linear-gradient(to right, rgba(140, 100, 114, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 100, 114, 0.14) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Primary Slate Navy headline sheen */
+/* Primary Deep Wine headline sheen */
 .it-silver-text {
-  background: linear-gradient(180deg, #5a6b82 0%, #6a7d96 55%, #8fa0b5 100%);
+  background: linear-gradient(180deg, #3b101e 0%, #5b1028 60%, #7d1e3a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Signature Electric Violet → Dodger Blue accent headline */
+/* Signature Deep Wine → Rosewood Blush accent headline */
 .it-pink-silver-text {
-  background: linear-gradient(95deg, #8e44ad 0%, #4a6cf7 62%, #00a8e8 100%);
+  background: linear-gradient(95deg, #5b1028 0%, #8b2444 52%, #b84a6b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Signature glowing violet + periwinkle pill eyebrow */
+/* Signature shimmering Deep Wine & Blush pill eyebrow */
 .it-eyebrow-pill {
   position: relative;
   display: inline-flex;
@@ -401,15 +406,16 @@ select.glass-input {
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    #8e44ad 0%,
-    #4a6cf7 50%,
-    #8e44ad 100%
+    #5b1028 0%,
+    #b04868 45%,
+    #e6a8b9 62%,
+    #5b1028 100%
   );
-  background-size: 200% 100%;
+  background-size: 220% 100%;
   box-shadow:
-    6px 6px 14px #c8d4e6,
+    6px 6px 14px #dfc5cc,
     -5px -5px 14px #ffffff;
-  animation: it-shimmer-border 6s linear infinite;
+  animation: it-shimmer-border 5.5s linear infinite;
 }
 
 .it-eyebrow-pill-inner {
@@ -417,13 +423,13 @@ select.glass-input {
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: #e6eef8;
+  background: #fcf4f6;
   padding: 0.42rem 1.05rem;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5a6b82;
+  color: #5b1028;
 }
 
 @keyframes it-shimmer-border {
@@ -431,134 +437,285 @@ select.glass-input {
     background-position: 0% 50%;
   }
   100% {
-    background-position: 200% 50%;
+    background-position: 220% 50%;
   }
 }
 
-/* Raised Alice Blue neumorphic card with Periwinkle Gray bevel shadow */
+/* Raised Blush Pearl neumorphic card with dusty rose bevel shadow */
 .it-card {
-  background: #e6eef8;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: #fbf2f4;
+  border: 1px solid rgba(255, 255, 255, 0.82);
   box-shadow:
-    9px 9px 20px #c8d4e6,
+    9px 9px 20px #dfc5cc,
     -9px -9px 20px #ffffff;
   transition:
     border-color 0.25s ease,
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .it-card:hover {
-  border-color: rgba(74, 108, 247, 0.35);
+  border-color: rgba(125, 30, 58, 0.34);
   transform: translateY(-3px);
   box-shadow:
-    12px 12px 26px #c8d4e6,
-    -12px -12px 26px #ffffff;
+    12px 14px 28px #d7bac3,
+    -12px -12px 26px #ffffff,
+    0 12px 28px -18px rgba(91, 16, 40, 0.36);
 }
 
-/* Neumorphic buttons matching exact palette */
+/* Interactive ripple element injected on click */
+.it-btn-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 238, 0.65) 0%,
+    rgba(255, 232, 238, 0.15) 60%,
+    transparent 75%
+  );
+  animation: it-ripple-expand 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.it-btn-outline .it-btn-ripple,
+.it-btn-chip .it-btn-ripple {
+  background: radial-gradient(
+    circle,
+    rgba(91, 16, 40, 0.22) 0%,
+    rgba(176, 72, 104, 0.08) 60%,
+    transparent 75%
+  );
+}
+
+@keyframes it-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Blush & Deep Wine buttons with shimmer sweep, lift, icon glide & press effect */
 @layer components {
-  .it-btn-silver {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, #8e44ad 0%, #4a6cf7 100%);
-    color: #ffffff;
-    font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow:
-      6px 6px 14px #c8d4e6,
-      -4px -4px 12px #ffffff,
-      0 8px 18px -8px rgba(74, 108, 247, 0.52);
-    transition:
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.2s ease,
-      filter 0.2s ease;
-  }
-
-  .it-btn-silver:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-    box-shadow:
-      8px 8px 18px #c8d4e6,
-      -5px -5px 14px #ffffff,
-      0 10px 22px -6px rgba(142, 68, 173, 0.45);
-  }
-
-  /* Primary Violet-to-Blue gradient pill button */
+  .it-btn-silver,
   .it-btn-pink {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #8e44ad 0%, #4a6cf7 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, #3e0819 0%, #5b1028 50%, #862343 100%);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
+    color: #fff6f8;
     font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 224, 232, 0.32);
     box-shadow:
-      6px 6px 16px #c8d4e6,
-      -4px -4px 12px #ffffff,
-      0 10px 24px -8px rgba(74, 108, 247, 0.5);
+      6px 8px 18px rgba(140, 100, 114, 0.32),
+      -4px -4px 12px rgba(255, 255, 255, 0.9),
+      0 10px 24px -8px rgba(91, 16, 40, 0.56);
     transition:
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.2s ease,
-      filter 0.2s ease;
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s ease,
+      background-position 0.45s ease,
+      border-color 0.24s ease;
   }
 
+  .it-btn-silver::before,
+  .it-btn-pink::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    left: -130%;
+    width: 75%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 226, 235, 0.42) 50%,
+      transparent 100%
+    );
+    transform: skewX(-22deg);
+    transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .it-btn-silver > svg,
+  .it-btn-pink > svg {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .it-btn-silver:hover,
   .it-btn-pink:hover {
-    filter: brightness(1.07);
-    transform: translateY(-1px);
+    background-position: 100% 50%;
+    border-color: rgba(255, 214, 226, 0.6);
+    transform: translateY(-2.5px) scale(1.015);
     box-shadow:
-      8px 8px 20px #c8d4e6,
-      -6px -6px 14px #ffffff,
-      0 14px 28px -8px rgba(142, 68, 173, 0.5);
+      8px 12px 24px rgba(125, 30, 58, 0.28),
+      -5px -5px 14px rgba(255, 255, 255, 0.95),
+      0 16px 32px -8px rgba(91, 16, 40, 0.66);
   }
 
-  /* Soft raised Alice Blue outline pill button */
+  .it-btn-silver:hover::before,
+  .it-btn-pink:hover::before {
+    left: 165%;
+  }
+
+  .it-btn-silver:hover > svg,
+  .it-btn-pink:hover > svg {
+    transform: translateX(3.5px);
+  }
+
+  .it-btn-silver:active,
+  .it-btn-pink:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      3px 4px 10px rgba(91, 16, 40, 0.36),
+      inset 0 2px 6px rgba(38, 4, 15, 0.45);
+  }
+
+  .it-btn-silver:focus-visible,
+  .it-btn-pink:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px #f8ecef,
+      0 0 0 5px #5b1028,
+      0 12px 26px -8px rgba(91, 16, 40, 0.52);
+  }
+
+  /* Soft raised Blush Pearl outline pill button with wine sweep fill */
   .it-btn-outline {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: #e6eef8;
-    color: #5a6b82;
+    background: #fcf4f6;
+    color: #5b1028;
     font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(91, 16, 40, 0.22);
     box-shadow:
-      6px 6px 14px #c8d4e6,
+      6px 6px 14px #dfc5cc,
       -6px -6px 14px #ffffff;
     transition:
-      border-color 0.2s ease,
-      color 0.2s ease,
-      box-shadow 0.2s ease,
-      transform 0.2s ease;
+      border-color 0.24s ease,
+      color 0.24s ease,
+      box-shadow 0.24s ease,
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.24s ease;
+  }
+
+  .it-btn-outline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #3e0819 0%, #5b1028 55%, #862343 100%);
+    transform: translateY(102%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .it-btn-outline > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .it-btn-outline > svg {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
   }
 
   .it-btn-outline:hover {
-    border-color: rgba(74, 108, 247, 0.4);
-    color: #4a6cf7;
+    border-color: #3e0819;
+    color: #fff6f8 !important;
     box-shadow:
-      8px 8px 18px #c8d4e6,
-      -8px -8px 18px #ffffff;
-    transform: translateY(-1px);
+      8px 12px 22px rgba(140, 100, 114, 0.28),
+      -6px -6px 16px #ffffff,
+      0 12px 26px -10px rgba(91, 16, 40, 0.52);
+    transform: translateY(-2.5px) scale(1.015);
+  }
+
+  .it-btn-outline:hover::before {
+    transform: translateY(0%);
+  }
+
+  .it-btn-outline:hover > svg {
+    color: #fff6f8 !important;
+    transform: translateX(3.5px);
+  }
+
+  .it-btn-outline:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      inset 3px 3px 7px rgba(62, 8, 25, 0.35),
+      0 4px 10px -4px rgba(91, 16, 40, 0.35);
+  }
+
+  .it-btn-outline:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px #f8ecef,
+      0 0 0 5px #7d1e3a;
+  }
+
+  /* Compact blush chip button with lift, sheen & press effect */
+  .it-btn-chip {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .it-btn-chip:hover {
+    transform: translateY(-1.5px);
+    border-color: rgba(91, 16, 40, 0.34);
+    box-shadow:
+      6px 8px 16px #d7bac3,
+      -5px -5px 12px #ffffff;
+  }
+
+  .it-btn-chip:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow:
+      inset 3px 3px 6px #dfc5cc,
+      inset -3px -3px 6px #ffffff;
+  }
+
+  .it-btn-chip > svg {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .it-btn-chip:hover > svg {
+    transform: translateX(2.5px);
   }
 }
 
-/* Soft recessed neumorphic input styling */
+/* Soft recessed blush neumorphic input styling */
 .it-input {
   width: 100%;
   border-radius: 0.875rem;
-  background: #e6eef8;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  color: #5a6b82;
+  background: #f5e5e9;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #3b101e;
   padding: 0.78rem 0.95rem;
   font-size: 0.9rem;
   box-shadow:
-    inset 4px 4px 9px #c8d4e6,
+    inset 4px 4px 9px #dfc5cc,
     inset -4px -4px 9px #ffffff;
   transition:
     border-color 0.18s ease,
@@ -567,21 +724,21 @@ select.glass-input {
 }
 
 .it-input::placeholder {
-  color: #8fa0b5;
+  color: #9e7784;
 }
 
 .it-input:hover {
-  border-color: rgba(74, 108, 247, 0.35);
+  border-color: rgba(125, 30, 58, 0.34);
 }
 
 .it-input:focus {
   outline: none;
-  border-color: #4a6cf7;
+  border-color: #7d1e3a;
   box-shadow:
-    inset 4px 4px 9px #c8d4e6,
+    inset 4px 4px 9px #dfc5cc,
     inset -4px -4px 9px #ffffff,
-    0 0 0 3px rgba(74, 108, 247, 0.18);
-  background: #e6eef8;
+    0 0 0 3px rgba(91, 16, 40, 0.16);
+  background: #f9edf0;
 }
 
 select.it-input {
@@ -596,11 +753,11 @@ select.it-input::-ms-expand {
 }
 
 select.it-input option {
-  background: #e6eef8;
-  color: #5a6b82;
+  background: #fcf4f6;
+  color: #3b101e;
 }
 
-/* Soft edge mask to blend the 3D render seamlessly into #E6EEF8 */
+/* Soft edge mask to blend 3D renders seamlessly into #F8ECEF */
 .it-hero-mask {
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 96%);
   -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 96%);
