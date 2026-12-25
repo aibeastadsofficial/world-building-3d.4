@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Plus_Jakarta_Sans,
-  Space_Grotesk,
-  JetBrains_Mono,
-  Noto_Sans_Telugu,
-} from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -14,54 +10,49 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const notoTelugu = Noto_Sans_Telugu({
-  variable: "--font-telugu",
-  subsets: ["telugu"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title:
-    "Sampurna Septic Tank | సంపూర్ణ సెప్టిక్ ట్యాంక్ — 10-Min Odor-Free Vacuum Cleaning, Hyderabad",
+  title: "World Builders — IT Solutions, Software Development & Digital Growth",
   description:
-    "Hi-tech, 100% odor-free septic tank cleaning in Mansoorabad, Press Colony & Hyderabad. Emergency cleaning in just 10 minutes. Call 8185999988, 9603625899 or 9110719565.",
+    "We transform ideas into powerful digital experiences through website development, mobile app development, custom software solutions, search engine optimization (SEO), and digital marketing.",
   keywords: [
-    "Sampurna Septic Tank",
-    "సంపూర్ణ సెప్టిక్ ట్యాంక్",
-    "septic tank cleaning Mansoorabad",
-    "septic tank cleaning Press Colony",
-    "septic tank cleaning Hyderabad",
-    "emergency septic tank cleaning LB Nagar",
-    "odor free septic tank cleaning",
-    "vacuum tanker Hyderabad",
+    "World Builders",
+    "IT services company",
+    "website development",
+    "mobile app development",
+    "custom software development",
+    "SEO services",
+    "digital marketing",
+    "CRM and ERP solutions",
+    "web applications",
   ],
   openGraph: {
-    title: "Sampurna Septic Tank | 10-Min Odor-Free Cleaning in Hyderabad",
-    description:
-      "Our Service is Proof of Cleanliness! Hi-tech septic tank cleaning in Mansoorabad, Press Colony & Hyderabad. Call 8185999988 | 9603625899 | 9110719565.",
-    siteName: "Sampurna Septic Tank",
     type: "website",
-    images: ["/images/sampurna/poster.jpg"],
+    title: "World Builders — Building Digital Solutions. Empowering Business Growth.",
+    description:
+      "IT solutions and digital growth partner offering website development, mobile applications, custom software, SEO, and digital marketing.",
+    siteName: "World Builders",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "World Builders — Building Digital Solutions. Empowering Business Growth.",
+    description:
+      "Website development, mobile app development, custom software solutions, SEO, and digital marketing.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0F19",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -74,9 +65,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoTelugu.variable} antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} bg-black text-[#eef1f7] antialiased`}
       >
         {children}
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            className:
+              "rounded-2xl border border-[#c9d0dc]/20 bg-[#0b0b10] text-[#eef1f7] shadow-2xl font-medium text-sm",
+          }}
+        />
       </body>
     </html>
   );

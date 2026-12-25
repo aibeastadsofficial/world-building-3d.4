@@ -73,3 +73,145 @@ model SlotState {
   updatedAt   DateTime @updatedAt
   @@unique([serviceId, date, timeSlot])
 }
+
+// ============================================================================
+// Attendance System Models (Phone + OTP Auth, Shifts, Records, Audit Logs)
+// ============================================================================
+
+model AttendanceUser {
+  id                    String               @id @default(cuid())
+  phoneE164             String               @unique
+  phoneVerifiedAt       DateTime?
+  displayName           String
+  department            String               @default("Operations")
+  batch                 String               @default("2026-A")
+  designation           String               @default("Team Member")
+  role                  String               @default("MEMBER") // MEMBER | ADMIN
+  notifyCheckInReminder Boolean              @default(true)
+  notifyLateAlert       Boolean              @default(true)
+  notifyWeeklySummary   Boolean              @default(true)
+  isActive              Boolean              @default(true)
+  defaultShiftId        String?
+  defaultShift          Shift?               @relation("UserDefaultShift", fields: [defaultShiftId], references: [id])
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  records               AttendanceRecord[]
+  auditLogsMade         AttendanceAuditLog[]
+  refreshSessions       RefreshSession[]
+  shiftsCreated         Shift[]              @relation("ShiftCreatedBy")
+
+  @@index([role, isActive])
+  @@index([department])
+}
+
+model OtpChallenge {
+  id          String    @id @default(cuid())
+  phoneE164   String
+  codeHash    String
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  ipHash      String?
+  createdAt   DateTime  @default(now())
+
+  @@index([phoneE164, createdAt])
+  @@index([ipHash, createdAt])
+}
+
+model RefreshSession {
+  id        String         @id @default(cuid())
+  tokenHash String         @unique
+  userId    String
+  user      AttendanceUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  createdAt DateTime       @default(now())
+
+  @@index([userId])
+}
+
+model AllowedPhone {
+  id          String   @id @default(cuid())
+  phoneE164   String   @unique
+  displayName String?
+  department  String   @default("Operations")
+  role        String   @default("MEMBER") // MEMBER | ADMIN
+  note        String?
+  createdAt   DateTime @default(now())
+}
+
+model Shift {
+  id                   String             @id @default(cuid())
+  name                 String
+  code                 String             @unique
+  startTime            String // HH:mm in timezone
+  endTime              String // HH:mm in timezone
+  graceMinutes         Int                @default(15)
+  halfDayHours         Float              @default(4.0)
+  timezone             String             @default("Asia/Kolkata")
+  requireQrCode        Boolean            @default(false)
+  qrSessionCode        String?
+  requireGeofence      Boolean            @default(false)
+  geofenceLat          Float?
+  geofenceLng          Float?
+  geofenceRadiusMeters Int                @default(250)
+  isActive             Boolean            @default(true)
+  isDefault            Boolean            @default(false)
+  createdById          String?
+  createdBy            AttendanceUser?    @relation("ShiftCreatedBy", fields: [createdById], references: [id])
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  defaultUsers         AttendanceUser[]   @relation("UserDefaultShift")
+  records              AttendanceRecord[]
+}
+
+model AttendanceRecord {
+  id               String               @id @default(cuid())
+  userId           String
+  user             AttendanceUser       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shiftId          String
+  shift            Shift                @relation(fields: [shiftId], references: [id])
+  dateKey          String // YYYY-MM-DD in shift timezone
+  checkInAt        DateTime?
+  checkOutAt       DateTime?
+  durationMinutes  Int?
+  status           String               @default("PENDING") // PRESENT | LATE | HALF_DAY | ABSENT | PENDING
+  verifiedByQr     Boolean              @default(false)
+  verifiedByGeo    Boolean              @default(false)
+  checkInLat       Float?
+  checkInLng       Float?
+  distanceMeters   Int?
+  notes            String?
+  isManualOverride Boolean              @default(false)
+  overrideReason   String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  auditLogs        AttendanceAuditLog[]
+
+  @@unique([userId, shiftId, dateKey])
+  @@index([dateKey, status])
+  @@index([userId, dateKey])
+}
+
+model AttendanceAuditLog {
+  id           String           @id @default(cuid())
+  recordId     String
+  record       AttendanceRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  actorId      String
+  actor        AttendanceUser   @relation(fields: [actorId], references: [id])
+  action       String // OVERRIDE_STATUS | MANUAL_CHECK_IN | EDIT_TIMES | ADD_NOTE
+  previousJson String
+  nextJson     String
+  reason       String
+  createdAt    DateTime         @default(now())
+
+  @@index([recordId, createdAt])
+}
+
+model AttendanceSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
