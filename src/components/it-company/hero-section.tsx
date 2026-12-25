@@ -2,33 +2,49 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronRight, ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  ChevronRight,
+  ArrowUpRight,
+  Sparkles,
+  Globe,
+  Hexagon,
+  Boxes,
+  Move3d,
+} from "lucide-react";
 import { COMPANY, SERVICES } from "@/data/it-company-data";
 import {
   NeumorphicMetricBar,
   NeumorphicProgressRing,
 } from "@/components/ui/neumorphic-ring";
+import { Scene3DCanvas, type SceneMode } from "./scene-3d-canvas";
 
 interface HeroSectionProps {
   onStartProject: () => void;
 }
 
 const SERVICE_DOT_COLORS = [
-  "#5B1028",
-  "#9E2F54",
-  "#7D1E3A",
-  "#C05A78",
-  "#3E0819",
+  "#4C1D95",
+  "#6D28D9",
+  "#7C3AED",
+  "#9333EA",
+  "#A855F7",
+];
+
+const SCENE_MODES: { id: SceneMode; label: string; icon: typeof Globe }[] = [
+  { id: "globe", label: "World Globe", icon: Globe },
+  { id: "prism", label: "Prism Core", icon: Hexagon },
+  { id: "cube", label: "3D Lattice", icon: Boxes },
 ];
 
 export function HeroSection({ onStartProject }: HeroSectionProps) {
+  const [sceneMode, setSceneMode] = useState<SceneMode>("globe");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -py * 8, y: px * 10 });
+    setTilt({ x: -py * 9, y: px * 11 });
   }
 
   function handleMouseLeave() {
@@ -38,32 +54,36 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF0F2] via-[#F8ECEF] to-[#F5E5E9] pt-28 pb-20 sm:pt-32 sm:pb-24 lg:min-h-[92vh] lg:pt-28 lg:pb-16"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F7F4FC] via-[#F2ECFA] to-[#EAE1F7] pt-28 pb-20 sm:pt-32 sm:pb-24 lg:min-h-[94vh] lg:pt-28 lg:pb-16"
     >
-      {/* Subtle architectural grid concentrated on right side */}
+      {/* Subtle architectural perspective grid on right side */}
       <div
-        className="it-grid-bg pointer-events-none absolute inset-y-0 right-0 w-full opacity-75 lg:w-3/5"
+        className="it-grid-bg pointer-events-none absolute inset-y-0 right-0 w-full opacity-80 lg:w-3/5"
         style={{
           maskImage:
-            "radial-gradient(ellipse 72% 72% at 68% 42%, #000 0%, transparent 78%)",
+            "radial-gradient(ellipse 75% 75% at 68% 44%, #000 0%, transparent 78%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 72% 72% at 68% 42%, #000 0%, transparent 78%)",
+            "radial-gradient(ellipse 75% 75% at 68% 44%, #000 0%, transparent 78%)",
         }}
         aria-hidden="true"
       />
 
-      {/* Soft ambient blush & deep wine light halos */}
+      {/* Ambient royal purple & lavender glow halos */}
       <div
-        className="pointer-events-none absolute top-16 right-[-6%] h-[420px] w-[420px] rounded-full bg-[#B04868]/12 blur-[120px] lg:h-[540px] lg:w-[540px]"
+        className="pointer-events-none absolute top-12 right-[-6%] h-[440px] w-[440px] rounded-full bg-[#7C3AED]/16 blur-[130px] lg:h-[560px] lg:w-[560px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-10 left-[38%] h-[280px] w-[280px] rounded-full bg-[#5B1028]/10 blur-[110px]"
+        className="pointer-events-none absolute bottom-10 left-[32%] h-[320px] w-[320px] rounded-full bg-[#5B21B6]/14 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-28 left-[-5%] h-[280px] w-[280px] rounded-full bg-[#A78BFA]/22 blur-[110px]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6">
-        {/* Left Editorial Column (preserving exact layout) */}
+        {/* Left Editorial Column */}
         <div className="z-10 lg:col-span-6">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -73,7 +93,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
           >
             <span className="it-eyebrow-pill-inner">
               <span>{COMPANY.heroBadge}</span>
-              <Sparkles className="h-3 w-3 text-[#7D1E3A]" />
+              <Sparkles className="h-3 w-3 text-[#7C3AED]" />
             </span>
           </motion.div>
 
@@ -81,10 +101,10 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06 }}
-            className="font-display text-4xl font-extrabold tracking-[0.02em] uppercase leading-[1.08] sm:text-5xl xl:text-[3.5rem]"
+            className="font-display text-4xl font-extrabold tracking-[0.01em] leading-[1.07] sm:text-5xl xl:text-[3.55rem]"
           >
             <span className="it-silver-text block">{COMPANY.heroHeadlineLine1}</span>
-            <span className="it-pink-silver-text mt-1 block">
+            <span className="it-pink-silver-text mt-1.5 block">
               {COMPANY.heroHeadlineLine2}
             </span>
           </motion.h1>
@@ -93,7 +113,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14 }}
-            className="mt-6 max-w-xl text-sm leading-relaxed tracking-[0.01em] text-[#5E3845] sm:text-[15.5px]"
+            className="mt-6 max-w-xl text-sm leading-relaxed tracking-[0.01em] text-[#4A3768] sm:text-[15.5px]"
           >
             {COMPANY.heroDescription}
           </motion.p>
@@ -108,8 +128,8 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
               href="#services"
               className="it-btn-outline px-6 py-3 text-xs tracking-[0.08em] uppercase sm:text-[13px]"
             >
-              <span className="relative z-[1]">Explore Services</span>
-              <ChevronRight className="relative z-[1] h-4 w-4" />
+              <span>Explore Services</span>
+              <ChevronRight className="h-4 w-4" />
             </a>
 
             <button
@@ -117,149 +137,148 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
               onClick={onStartProject}
               className="it-btn-silver px-7 py-3 text-xs tracking-[0.08em] uppercase sm:text-[13px]"
             >
-              <span className="relative z-[2]">Start a Project</span>
-              <ChevronRight className="relative z-[2] h-4 w-4" />
+              <span>Start a Project</span>
+              <ChevronRight className="h-4 w-4" />
             </button>
           </motion.div>
 
-          {/* Compact 5-service capability index row */}
+          {/* Compact 5-service capability 3D chip row */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.34 }}
-            className="mt-12 flex flex-wrap gap-2.5 border-t border-[#DFC5CC] pt-6"
+            className="mt-12 flex flex-wrap gap-2.5 border-t border-[#CFC2E8] pt-6"
           >
             {SERVICES.map((service, idx) => (
               <a
                 key={service.id}
                 href="#services"
-                className="it-btn-chip group inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-[#FCF4F6] px-3.5 py-1.5 text-[11px] font-semibold text-[#5E3845] shadow-[4px_4px_10px_#DFC5CC,-4px_-4px_10px_#FFFFFF] hover:text-[#5B1028]"
+                className="it-btn-chip group inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-[#FAF7FF] px-3.5 py-1.5 text-[11px] font-bold text-[#4A3768] hover:text-[#4C1D95]"
               >
                 <span
                   className="h-2 w-2 rounded-full transition group-hover:scale-125"
                   style={{ backgroundColor: SERVICE_DOT_COLORS[idx % SERVICE_DOT_COLORS.length] }}
                 />
                 {service.shortTitle}
-                <ArrowUpRight className="h-3 w-3 text-[#8C6472] transition group-hover:text-[#5B1028]" />
+                <ArrowUpRight className="h-3 w-3 text-[#766298] transition group-hover:text-[#5B21B6]" />
               </a>
             ))}
           </motion.div>
         </div>
 
-        {/* Right Interactive 3D Neumorphic Stage (preserving exact placement & tilt interaction) */}
+        {/* Right Interactive 3D Worldbuilding Stage */}
         <div
-          className="relative flex items-center justify-center py-6 lg:col-span-6"
+          className="relative flex flex-col items-center justify-center py-4 lg:col-span-6"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          style={{ perspective: "1200px" }}
+          style={{ perspective: "1300px" }}
         >
-          {/* Depth labels mirroring the original hero composition, cleanly behind the card */}
+          {/* Floating background depth words */}
           <span
-            className="font-display pointer-events-none absolute -top-2 left-0 z-0 hidden text-5xl font-light tracking-[0.06em] text-[#5B1028]/25 select-none sm:block xl:text-6xl"
+            className="font-display pointer-events-none absolute -top-2 left-2 z-0 hidden text-5xl font-light tracking-[0.06em] text-[#5B21B6]/18 select-none sm:block xl:text-6xl"
             aria-hidden="true"
           >
-            Build
+            3D Core
           </span>
           <span
-            className="font-display pointer-events-none absolute right-0 bottom-8 z-0 hidden bg-gradient-to-b from-[#5B1028] to-[#B04868] bg-clip-text text-5xl font-light tracking-[0.06em] text-transparent opacity-40 select-none sm:block xl:text-6xl"
+            className="font-display pointer-events-none absolute right-2 bottom-20 z-0 hidden bg-gradient-to-b from-[#5B21B6] to-[#A78BFA] bg-clip-text text-5xl font-light tracking-[0.06em] text-transparent opacity-30 select-none sm:block xl:text-6xl"
             aria-hidden="true"
           >
-            Grow
+            Orbit
           </span>
 
-          {/* Soft blush orbital halo */}
-          <div
-            className="pointer-events-none absolute h-[86%] w-[86%] max-w-[460px] rounded-full bg-[#F8ECEF] shadow-[16px_16px_34px_#DFC5CC,-16px_-16px_34px_#FFFFFF]"
-            aria-hidden="true"
-          />
+          {/* Interactive 3D Canvas Container */}
+          <div className="relative h-[370px] w-full max-w-[540px] sm:h-[430px]">
+            {/* Subtle recessed circular pedestal backdrop */}
+            <div
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#FAF7FF]/85 via-[#EDE5FA]/70 to-[#DFD2F6]/65 shadow-[18px_20px_44px_#CFC2E8,-14px_-14px_34px_#FFFFFF] sm:h-[360px] sm:w-[360px]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#7C3AED]/18 sm:h-[410px] sm:w-[410px]"
+              aria-hidden="true"
+            />
 
-          <motion.div
-            animate={{
-              rotateX: tilt.x,
-              rotateY: tilt.y,
-            }}
-            transition={{ type: "spring", stiffness: 120, damping: 18 }}
-            className="relative z-10 w-full max-w-[430px] rounded-[2rem] border border-white/85 bg-[#FCF4F6] p-6 shadow-[14px_14px_30px_#DFC5CC,-14px_-14px_30px_#FFFFFF] sm:p-7"
-            style={{ transformStyle: "preserve-3d" }}
-          >
-            {/* Inner recessed header */}
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.2em] text-[#8C6472] uppercase">
-                  {COMPANY.name}
-                </p>
-                <p className="font-display mt-0.5 text-base font-bold text-[#3B101E]">
-                  Digital Solutions Core
-                </p>
-              </div>
-              <span className="neu-pressed inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-[#5B1028] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#B04868]" />
-                5 Pillars
-              </span>
+            {/* Real-time interactive 3D wireframe scene */}
+            <div className="relative z-10 h-full w-full">
+              <Scene3DCanvas mode={sceneMode} />
             </div>
 
-            {/* Progress Ring + Service Mix Bars in Blush & Deep Wine */}
-            <div className="neu-pressed flex flex-col items-center gap-5 rounded-3xl p-5 sm:flex-row">
-              <NeumorphicProgressRing
-                variant="wine"
-                value={100}
-                size={116}
-                strokeWidth={10}
-                label="5/5"
-                sublabel="Core Stack"
-              />
-
-              <div className="w-full flex-1 space-y-3.5">
-                <NeumorphicMetricBar
-                  variant="wine"
-                  label="Web & SEO"
-                  valueLabel="Discover"
-                  percent={88}
-                  tone="relax"
-                />
-                <NeumorphicMetricBar
-                  variant="wine"
-                  label="Software"
-                  valueLabel="Automate"
-                  percent={92}
-                  tone="strength"
-                />
-                <NeumorphicMetricBar
-                  variant="wine"
-                  label="Apps & Ads"
-                  valueLabel="Scale"
-                  percent={84}
-                  tone="stretch"
-                />
-              </div>
+            {/* Drag hint badge */}
+            <div className="pointer-events-none absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-[#FAF7FF]/88 px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#5B21B6] uppercase shadow-[0_6px_14px_rgba(91,33,182,0.12)] backdrop-blur-md">
+              <Move3d className="h-3.5 w-3.5 text-[#7C3AED]" />
+              Drag to orbit 3D
             </div>
 
-            {/* Bottom capability pills */}
-            <div className="mt-5 grid grid-cols-3 gap-2.5">
-              {[
-                { label: "Web & Apps", accent: "#5B1028" },
-                { label: "Software", accent: "#862343" },
-                { label: "SEO & Ads", accent: "#B84A6B" },
-              ].map((pill) => (
-                <div
-                  key={pill.label}
-                  className="rounded-2xl border border-white/80 bg-[#FCF4F6] px-2.5 py-2.5 text-center shadow-[5px_5px_10px_#DFC5CC,-5px_-5px_10px_#FFFFFF]"
-                >
-                  <span
-                    className="mx-auto mb-1.5 block h-1.5 w-7 rounded-full"
-                    style={{ backgroundColor: pill.accent }}
+            {/* Floating 3D HUD Telemetry Card (bottom-left overlap with spring tilt) */}
+            <motion.div
+              animate={{
+                rotateX: tilt.x * 0.7,
+                rotateY: tilt.y * 0.7,
+              }}
+              transition={{ type: "spring", stiffness: 120, damping: 18 }}
+              className="wb-float relative z-20 mx-auto -mt-20 w-full max-w-[340px] rounded-3xl border border-white/90 bg-[#FAF7FF]/90 p-4 shadow-[14px_16px_34px_rgba(91,33,182,0.22),-8px_-8px_22px_rgba(255,255,255,0.92)] backdrop-blur-xl sm:absolute sm:bottom-2 sm:left-0 sm:mt-0 sm:max-w-[320px]"
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              <div className="flex items-center gap-3.5">
+                <NeumorphicProgressRing
+                  variant="royal"
+                  value={100}
+                  size={74}
+                  strokeWidth={7}
+                  label="5/5"
+                  sublabel="Pillars"
+                />
+                <div className="min-w-0 flex-1 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-xs font-extrabold tracking-wide text-[#231144] lowercase">
+                      {COMPANY.name}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#EDE9FE] px-2 py-0.5 text-[9px] font-bold tracking-[0.12em] text-[#5B21B6] uppercase">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#7C3AED]" />
+                      Live 3D
+                    </span>
+                  </div>
+                  <NeumorphicMetricBar
+                    variant="royal"
+                    label="Web & 3D"
+                    valueLabel="94%"
+                    percent={94}
+                    tone="relax"
                   />
-                  <span className="text-[10px] font-bold tracking-[0.06em] text-[#3B101E]">
-                    {pill.label}
-                  </span>
+                  <NeumorphicMetricBar
+                    variant="royal"
+                    label="Software"
+                    valueLabel="92%"
+                    percent={92}
+                    tone="strength"
+                  />
                 </div>
-              ))}
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
+          </div>
 
-          {/* Subtle floating label below pedestal */}
-          <div className="pointer-events-none absolute -bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/85 bg-[#FCF4F6] px-4 py-1.5 text-[10px] font-bold tracking-[0.18em] text-[#8C6472] uppercase shadow-[6px_6px_14px_#DFC5CC,-6px_-6px_14px_#FFFFFF]">
-            Web · Mobile · Software · SEO · Marketing
+          {/* 3D Hover Mode Selector Buttons */}
+          <div className="relative z-20 mt-20 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6">
+            {SCENE_MODES.map((item) => {
+              const Icon = item.icon;
+              const active = sceneMode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSceneMode(item.id)}
+                  className={`it-btn-chip inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-bold tracking-[0.08em] uppercase ${
+                    active
+                      ? "it-btn-chip-active border border-white/40 bg-gradient-to-r from-[#3B0764] via-[#5B21B6] to-[#7C3AED] text-[#FAF7FF]"
+                      : "border border-white/85 bg-[#FAF7FF] text-[#4A3768] hover:text-[#4C1D95]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

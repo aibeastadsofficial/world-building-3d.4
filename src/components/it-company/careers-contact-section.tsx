@@ -24,6 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tilt3DCard } from "./tilt-3d-card";
 
 interface CareersContactSectionProps {
   selectedService: string;
@@ -61,8 +62,6 @@ export function CareersContactSection({
 
     setSubmitting(true);
     try {
-      // Compose optional fields into the existing /api/contact Enquiry message
-      // so the existing Prisma model and API contract work unchanged.
       const composedMessage = [
         `Required Service: ${selectedService}`,
         company.trim() ? `Company: ${company.trim()}` : null,
@@ -124,19 +123,19 @@ export function CareersContactSection({
       {/* Careers */}
       <section
         id="careers"
-        className="relative border-t border-[#DFC5CC]/80 bg-[#F5E5E9]/70 py-20 sm:py-24"
+        className="relative border-t border-[#CFC2E8]/80 bg-[#EAE1F7]/70 py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-bold tracking-[0.22em] text-[#8C6472] uppercase">
+              <p className="text-[11px] font-bold tracking-[0.22em] text-[#766298] uppercase">
                 Careers
               </p>
-              <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#3B101E] sm:text-4xl">
+              <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#231144] sm:text-4xl">
                 Build Digital Products With Us
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#5E3845]">
+            <p className="max-w-md text-sm leading-relaxed text-[#4A3768]">
               We welcome introductions from thoughtful engineers, designers, SEO
               strategists, and digital marketers interested in collaborating on
               impactful client work.
@@ -145,16 +144,17 @@ export function CareersContactSection({
 
           <div className="grid gap-5 md:grid-cols-2">
             {CAREER_ROLES.map((role, idx) => {
-              const accents = ["#5B1028", "#9E2F54", "#7D1E3A", "#B84A6B"];
+              const accents = ["#4C1D95", "#6D28D9", "#7C3AED", "#9333EA"];
               const accent = accents[idx % accents.length];
               return (
-                <div
+                <Tilt3DCard
                   key={role.title}
                   className="it-card flex flex-col justify-between rounded-3xl p-6"
+                  maxTilt={5}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="neu-pressed rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#3B101E] uppercase">
+                      <span className="neu-pressed rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#231144] uppercase">
                         {role.focus}
                       </span>
                       <span
@@ -164,10 +164,10 @@ export function CareersContactSection({
                         {role.type}
                       </span>
                     </div>
-                    <h3 className="font-display mt-4 text-lg font-bold text-[#3B101E]">
+                    <h3 className="font-display mt-4 text-lg font-bold text-[#231144]">
                       {role.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5E3845]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A3768]">
                       {role.description}
                     </p>
                   </div>
@@ -176,13 +176,13 @@ export function CareersContactSection({
                     <button
                       type="button"
                       onClick={() => applyForRole(role.title)}
-                      className="group/apply inline-flex items-center gap-1.5 text-xs font-bold text-[#5B1028] transition hover:text-[#3E0819]"
+                      className="it-btn-chip inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-[#FAF7FF] px-4 py-1.5 text-xs font-bold text-[#5B21B6] hover:bg-[#5B21B6] hover:text-[#FAF7FF]"
                     >
-                      Send an introduction
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/apply:translate-x-1" />
+                      <span>Send an introduction</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                </div>
+                </Tilt3DCard>
               );
             })}
           </div>
@@ -192,70 +192,70 @@ export function CareersContactSection({
       {/* Contact Us */}
       <section
         id="contact"
-        className="relative overflow-hidden border-t border-[#DFC5CC]/80 bg-[#F8ECEF] py-20 sm:py-24"
+        className="relative overflow-hidden border-t border-[#CFC2E8]/80 bg-[#F2ECFA] py-20 sm:py-24"
       >
         <div
-          className="pointer-events-none absolute -bottom-24 left-1/4 h-[380px] w-[580px] rounded-full bg-[#B04868]/10 blur-[140px]"
+          className="pointer-events-none absolute -bottom-24 left-1/4 h-[380px] w-[580px] rounded-full bg-[#7C3AED]/12 blur-[140px]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
           {/* Left info panel */}
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-bold tracking-[0.22em] text-[#8C6472] uppercase">
+            <p className="text-[11px] font-bold tracking-[0.22em] text-[#766298] uppercase">
               Contact Us
             </p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#3B101E] sm:text-4xl">
+            <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-[#231144] sm:text-4xl">
               {COMPANY.contactHeading}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#5E3845]">
+            <p className="mt-4 text-sm leading-relaxed text-[#4A3768]">
               {COMPANY.contactSubheading}
             </p>
 
             <div className="mt-8 space-y-3.5">
               <div className="it-card flex items-start gap-3.5 rounded-2xl p-4">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#5B1028]" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#4C1D95]" />
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#8C6472] uppercase">
+                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#766298] uppercase">
                     Email (Placeholder)
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#3B101E]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#231144]">
                     {COMPANY.email}
                   </p>
                 </div>
               </div>
 
               <div className="it-card flex items-start gap-3.5 rounded-2xl p-4">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#7D1E3A]" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9]" />
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#8C6472] uppercase">
+                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#766298] uppercase">
                     Phone (Placeholder)
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#3B101E]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#231144]">
                     {COMPANY.phone}
                   </p>
                 </div>
               </div>
 
               <div className="it-card flex items-start gap-3.5 rounded-2xl p-4">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9E2F54]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED]" />
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#8C6472] uppercase">
+                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#766298] uppercase">
                     Location (Placeholder)
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#3B101E]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#231144]">
                     {COMPANY.address}
                   </p>
                 </div>
               </div>
 
               <div className="it-card flex items-start gap-3.5 rounded-2xl p-4">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#B84A6B]" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#9333EA]" />
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#8C6472] uppercase">
+                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#766298] uppercase">
                     Hours (Placeholder)
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#3B101E]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#231144]">
                     {COMPANY.availability}
                   </p>
                 </div>
@@ -268,13 +268,13 @@ export function CareersContactSection({
             <div className="it-card rounded-3xl p-6 sm:p-8">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <span className="neu-pressed mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full text-[#5B1028]">
+                  <span className="neu-pressed mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full text-[#5B21B6]">
                     <CheckCircle2 className="h-7 w-7" />
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-[#3B101E]">
+                  <h3 className="font-display text-2xl font-bold text-[#231144]">
                     Thank You — Enquiry Received
                   </h3>
-                  <p className="mt-2 max-w-md text-sm text-[#5E3845]">
+                  <p className="mt-2 max-w-md text-sm text-[#4A3768]">
                     Your project details have been saved. You can submit another
                     enquiry below whenever you need.
                   </p>
@@ -283,7 +283,7 @@ export function CareersContactSection({
                     onClick={() => setSubmitted(false)}
                     className="it-btn-outline mt-6 px-6 py-2.5 text-xs tracking-[0.1em] uppercase"
                   >
-                    Send Another Enquiry
+                    <span>Send Another Enquiry</span>
                   </button>
                 </div>
               ) : (
@@ -292,7 +292,7 @@ export function CareersContactSection({
                     <div>
                       <label
                         htmlFor="enquiry-name"
-                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#3B101E] uppercase"
+                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#231144] uppercase"
                       >
                         Name *
                       </label>
@@ -311,7 +311,7 @@ export function CareersContactSection({
                     <div>
                       <label
                         htmlFor="enquiry-email"
-                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#3B101E] uppercase"
+                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#231144] uppercase"
                       >
                         Email *
                       </label>
@@ -332,7 +332,7 @@ export function CareersContactSection({
                     <div>
                       <label
                         htmlFor="enquiry-phone"
-                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#3B101E] uppercase"
+                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#231144] uppercase"
                       >
                         Phone
                       </label>
@@ -350,7 +350,7 @@ export function CareersContactSection({
                     <div>
                       <label
                         htmlFor="enquiry-company"
-                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#3B101E] uppercase"
+                        className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#231144] uppercase"
                       >
                         Company
                       </label>
@@ -369,7 +369,7 @@ export function CareersContactSection({
                   <div>
                     <label
                       htmlFor="enquiry-service"
-                      className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#3B101E] uppercase"
+                      className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#231144] uppercase"
                     >
                       Required Service *
                     </label>
@@ -380,16 +380,16 @@ export function CareersContactSection({
                       <SelectTrigger
                         id="enquiry-service"
                         aria-label="Required Service"
-                        className="w-full rounded-[0.875rem] border border-white/75 bg-[#F5E5E9] px-[0.95rem] text-sm font-medium text-[#3B101E] shadow-[inset_4px_4px_9px_#DFC5CC,inset_-4px_-4px_9px_#FFFFFF] transition hover:border-[#7D1E3A]/35 focus:border-[#7D1E3A] focus-visible:border-[#7D1E3A] focus-visible:ring-[#5B1028]/18 data-[size=default]:h-[46px] [&_svg]:text-[#8C6472]"
+                        className="w-full rounded-[0.875rem] border border-white/80 bg-[#EBE3F7] px-[0.95rem] text-sm font-medium text-[#231144] shadow-[inset_4px_4px_9px_#CFC2E8,inset_-4px_-4px_9px_#FFFFFF] transition hover:border-[#7C3AED]/40 focus:border-[#7C3AED] focus-visible:border-[#7C3AED] focus-visible:ring-[#7C3AED]/20 data-[size=default]:h-[46px] [&_svg]:text-[#766298]"
                       >
                         <SelectValue placeholder="Select a service" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border border-white/85 bg-[#FCF4F6] text-[#3B101E] shadow-[12px_12px_26px_#DFC5CC,-10px_-10px_24px_#FFFFFF]">
+                      <SelectContent className="rounded-2xl border border-white/90 bg-[#FAF7FF] text-[#231144] shadow-[12px_14px_30px_rgba(91,33,182,0.2),-10px_-10px_24px_#FFFFFF]">
                         {SERVICE_OPTIONS_FOR_FORM.map((option) => (
                           <SelectItem
                             key={option}
                             value={option}
-                            className="cursor-pointer rounded-xl py-2.5 text-sm text-[#3B101E] focus:bg-[#5B1028]/10 focus:text-[#5B1028] data-[state=checked]:font-semibold data-[state=checked]:text-[#5B1028]"
+                            className="cursor-pointer rounded-xl py-2.5 text-sm text-[#231144] focus:bg-[#7C3AED]/12 focus:text-[#4C1D95] data-[state=checked]:font-semibold data-[state=checked]:text-[#5B21B6]"
                           >
                             {option}
                           </SelectItem>
@@ -401,7 +401,7 @@ export function CareersContactSection({
                   <div>
                     <label
                       htmlFor="enquiry-details"
-                      className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#3B101E] uppercase"
+                      className="mb-1.5 block text-[11px] font-bold tracking-[0.14em] text-[#231144] uppercase"
                     >
                       Project Details *
                     </label>
@@ -418,7 +418,7 @@ export function CareersContactSection({
                   </div>
 
                   <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
-                    <p className="text-[11px] text-[#8C6472]">
+                    <p className="text-[11px] text-[#766298]">
                       Stored securely via the existing enquiry API.
                     </p>
                     <button
@@ -429,11 +429,11 @@ export function CareersContactSection({
                       {submitting ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Sending...
+                          <span>Sending...</span>
                         </>
                       ) : (
                         <>
-                          Send Enquiry
+                          <span>Send Enquiry</span>
                           <Send className="h-3.5 w-3.5" />
                         </>
                       )}

@@ -311,92 +311,95 @@ select.glass-input {
 }
 
 /* =====================================================================
-   WORLD BUILDING — BLUSH & DEEP WINE NEUMORPHIC DESIGN SYSTEM
-   Blush Canvas:       #F8ECEF  Soft Silk Blush
-   Elevated Surface:   #FCF4F6  Luminous Blush Pearl
-   Recessed / Well:    #F1DDE2  Warm Petal Blush
-   Shadow Tint:        #DFC5CC  Dusty Rose Mauve
-   Primary Headings:   #3B101E  Deep Wine Espresso
-   Body Copy:          #5E3845  Muted Plum Slate
-   Secondary Labels:   #8C6472  Dusty Mauve Taupe
-   Deep Wine Primary:  #5B1028  Burgundy / Deep Wine
-   Velvet Merlot:      #7D1E3A  Plum Merlot Wine
-   Oxblood Depth:      #3E0819  Dark Wine Hover
-   Rose Accent:        #B04868  Warm Rosewood Blush
+   WORLDBUILDING — LAVENDER & ROYAL PURPLE 3D NEUMORPHIC DESIGN SYSTEM
+   Soft Lavender Canvas:  #F2ECFA  Airy Silk Lavender
+   Elevated Pearl:        #FAF7FF  Luminous Lavender Pearl
+   Recessed / Well:       #E8DFF6  Petal Lavender
+   Shadow Tint:           #CFC2E8  Dusty Violet Shadow
+   Primary Headings:      #231144  Deep Royal Ink
+   Body Copy:             #4A3768  Muted Royal Slate
+   Secondary Labels:      #766298  Dusty Lavender Mauve
+   Royal Purple Primary:  #5B21B6  Imperial Royal Purple
+   Electric Amethyst:     #7C3AED  Vibrant Amethyst
+   Deep Royal Depth:      #3B0764  Dark Velvet Purple
+   Lavender Glow Accent:  #A78BFA  Soft Luminous Lavender
    ===================================================================== */
 
-.neu-raised {
-  background: #f8ecef;
+.wb-raised,
+.it-theme .neu-raised {
+  background: #f2ecfa;
   box-shadow:
-    8px 8px 18px #dfc5cc,
-    -8px -8px 18px #ffffff;
+    8px 8px 20px #cfc2e8,
+    -8px -8px 20px #ffffff;
 }
 
-.neu-pressed {
-  background: #f5e5e9;
+.wb-pressed,
+.it-theme .neu-pressed {
+  background: #ebe3f7;
   box-shadow:
-    inset 4px 4px 9px #dfc5cc,
-    inset -4px -4px 9px #ffffff;
+    inset 4px 4px 10px #cfc2e8,
+    inset -4px -4px 10px #ffffff;
 }
 
-.neu-track {
+.wb-track,
+.it-theme .neu-track {
   border-radius: 9999px;
-  background: #f1dde2;
+  background: #e6dcf5;
   box-shadow:
-    inset 3px 3px 6px #d7bac3,
+    inset 3px 3px 6px #c9b9e6,
     inset -3px -3px 6px #ffffff;
 }
 
 .it-theme {
-  --it-surface: #f8ecef;
-  --it-surface-elevated: #fcf4f6;
-  --it-surface-pressed: #f1dde2;
-  --it-shadow: #dfc5cc;
+  --it-surface: #f2ecfa;
+  --it-surface-elevated: #faf7ff;
+  --it-surface-pressed: #e6dcf5;
+  --it-shadow: #cfc2e8;
   --it-highlight: #ffffff;
-  --it-heading: #3b101e;
-  --it-body: #5e3845;
-  --it-label: #8c6472;
-  --it-wine: #5b1028;
-  --it-wine-deep: #3e0819;
-  --it-merlot: #7d1e3a;
-  --it-rose: #b04868;
-  --it-blush: #efc8d3;
+  --it-heading: #231144;
+  --it-body: #4a3768;
+  --it-label: #766298;
+  --it-wine: #5b21b6;
+  --it-wine-deep: #3b0764;
+  --it-merlot: #7c3aed;
+  --it-rose: #a78bfa;
+  --it-blush: #ddd6fe;
 
-  background: linear-gradient(180deg, #faf0f2 0%, #f8ecef 48%, #f3e2e7 100%);
+  background: linear-gradient(180deg, #f7f4fc 0%, #f1ebfa 48%, #e9dff7 100%);
   color: var(--it-heading);
   min-height: 100vh;
 }
 
 .it-theme ::selection {
-  background: rgba(91, 16, 40, 0.2);
-  color: #3b101e;
+  background: rgba(91, 33, 182, 0.22);
+  color: #231144;
 }
 
-/* Subtle architectural grid tuned for soft blush canvas */
+/* Subtle architectural perspective grid tuned for lavender canvas */
 .it-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(140, 100, 114, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(140, 100, 114, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(91, 33, 182, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 33, 182, 0.1) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Primary Deep Wine headline sheen */
+/* Primary Deep Royal Purple headline sheen */
 .it-silver-text {
-  background: linear-gradient(180deg, #3b101e 0%, #5b1028 60%, #7d1e3a 100%);
+  background: linear-gradient(180deg, #231144 0%, #4c1d95 58%, #6d28d9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Signature Deep Wine → Rosewood Blush accent headline */
+/* Signature Royal Purple -> Electric Amethyst -> Soft Lavender accent headline */
 .it-pink-silver-text {
-  background: linear-gradient(95deg, #5b1028 0%, #8b2444 52%, #b84a6b 100%);
+  background: linear-gradient(95deg, #4c1d95 0%, #7c3aed 48%, #a855f7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Signature shimmering Deep Wine & Blush pill eyebrow */
+/* Signature shimmering Royal Purple & Lavender pill eyebrow */
 .it-eyebrow-pill {
   position: relative;
   display: inline-flex;
@@ -406,16 +409,16 @@ select.glass-input {
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    #5b1028 0%,
-    #b04868 45%,
-    #e6a8b9 62%,
-    #5b1028 100%
+    #4c1d95 0%,
+    #7c3aed 42%,
+    #c4b5fd 62%,
+    #4c1d95 100%
   );
   background-size: 220% 100%;
   box-shadow:
-    6px 6px 14px #dfc5cc,
+    6px 6px 16px #cfc2e8,
     -5px -5px 14px #ffffff;
-  animation: it-shimmer-border 5.5s linear infinite;
+  animation: it-shimmer-border 5s linear infinite;
 }
 
 .it-eyebrow-pill-inner {
@@ -423,13 +426,13 @@ select.glass-input {
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: #fcf4f6;
+  background: #faf7ff;
   padding: 0.42rem 1.05rem;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5b1028;
+  color: #4c1d95;
 }
 
 @keyframes it-shimmer-border {
@@ -441,27 +444,81 @@ select.glass-input {
   }
 }
 
-/* Raised Blush Pearl neumorphic card with dusty rose bevel shadow */
+/* 3D Floating & Orbital keyframes */
+@keyframes wb-float {
+  0%,
+  100% {
+    transform: translateY(0px) translateZ(18px);
+  }
+  50% {
+    transform: translateY(-9px) translateZ(26px);
+  }
+}
+
+@keyframes wb-orbit-spin {
+  0% {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+
+.wb-float {
+  animation: wb-float 6s ease-in-out infinite;
+}
+
+.wb-orbit-ring {
+  animation: wb-orbit-spin 22s linear infinite;
+}
+
+/* Raised Lavender Pearl 3D card with subtle royal bevel shadow */
 .it-card {
-  background: #fbf2f4;
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  position: relative;
+  background: linear-gradient(155deg, #fdfbff 0%, #f5effc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    9px 9px 20px #dfc5cc,
-    -9px -9px 20px #ffffff;
+    10px 12px 24px #cec0e6,
+    -8px -8px 20px #ffffff;
   transition:
     border-color 0.25s ease,
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
     background-color 0.25s ease;
 }
 
 .it-card:hover {
-  border-color: rgba(125, 30, 58, 0.34);
-  transform: translateY(-3px);
+  border-color: rgba(124, 58, 237, 0.38);
+  transform: translateY(-4px);
   box-shadow:
-    12px 14px 28px #d7bac3,
-    -12px -12px 26px #ffffff,
-    0 12px 28px -18px rgba(91, 16, 40, 0.36);
+    14px 18px 34px rgba(139, 92, 246, 0.18),
+    -10px -10px 26px #ffffff,
+    0 14px 30px -16px rgba(91, 33, 182, 0.42);
+}
+
+/* Interactive 3D tilt wrapper spotlight */
+.wb-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.wb-tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(167, 139, 250, 0.24),
+    rgba(255, 255, 255, 0.12) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.wb-tilt-card:hover .wb-tilt-glare {
+  opacity: 1;
 }
 
 /* Interactive ripple element injected on click */
@@ -472,8 +529,8 @@ select.glass-input {
   transform: translate(-50%, -50%) scale(0);
   background: radial-gradient(
     circle,
-    rgba(255, 232, 238, 0.65) 0%,
-    rgba(255, 232, 238, 0.15) 60%,
+    rgba(237, 233, 254, 0.78) 0%,
+    rgba(196, 181, 253, 0.22) 60%,
     transparent 75%
   );
   animation: it-ripple-expand 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -483,8 +540,8 @@ select.glass-input {
 .it-btn-chip .it-btn-ripple {
   background: radial-gradient(
     circle,
-    rgba(91, 16, 40, 0.22) 0%,
-    rgba(176, 72, 104, 0.08) 60%,
+    rgba(91, 33, 182, 0.26) 0%,
+    rgba(167, 139, 250, 0.12) 60%,
     transparent 75%
   );
 }
@@ -500,10 +557,19 @@ select.glass-input {
   }
 }
 
-/* Blush & Deep Wine buttons with shimmer sweep, lift, icon glide & press effect */
+/* =====================================================================
+   3D HOVER BUTTON SYSTEM — TACTILE EXTRUDED ROYAL PURPLE & LAVENDER
+   Every button reacts with cursor-driven 3D tilt (rotateX/rotateY),
+   Z-axis lift, extruded 3D underside edge, specular light sweep,
+   and mechanical keycap press depression.
+   ===================================================================== */
 @layer components {
   .it-btn-silver,
   .it-btn-pink {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
     position: relative;
     overflow: hidden;
     isolation: isolate;
@@ -512,21 +578,24 @@ select.glass-input {
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #3e0819 0%, #5b1028 50%, #862343 100%);
-    background-size: 180% 180%;
-    background-position: 0% 50%;
-    color: #fff6f8;
+    background: linear-gradient(145deg, #7c3aed 0%, #5b21b6 52%, #3b0764 100%);
+    background-size: 190% 190%;
+    background-position: 0% 40%;
+    color: #faf7ff;
     font-weight: 700;
-    border: 1px solid rgba(255, 224, 232, 0.32);
+    border: 1px solid rgba(221, 214, 254, 0.42);
+    transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0px);
     box-shadow:
-      6px 8px 18px rgba(140, 100, 114, 0.32),
-      -4px -4px 12px rgba(255, 255, 255, 0.9),
-      0 10px 24px -8px rgba(91, 16, 40, 0.56);
+      0 5px 0 #2e0652,
+      0 10px 22px rgba(76, 29, 149, 0.36),
+      inset 0 1px 0 rgba(237, 233, 254, 0.55);
     transition:
-      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.24s ease,
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
       background-position 0.45s ease,
-      border-color 0.24s ease;
+      border-color 0.2s ease;
+    will-change: transform, box-shadow;
   }
 
   .it-btn-silver::before,
@@ -541,27 +610,52 @@ select.glass-input {
     background: linear-gradient(
       115deg,
       transparent 0%,
-      rgba(255, 226, 235, 0.42) 50%,
+      rgba(237, 233, 254, 0.52) 50%,
       transparent 100%
     );
     transform: skewX(-22deg);
-    transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .it-btn-silver::after,
+  .it-btn-pink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      110px circle at var(--mx) var(--my),
+      rgba(196, 181, 253, 0.45),
+      transparent 70%
+    );
+    transition: opacity 0.22s ease;
   }
 
   .it-btn-silver > svg,
   .it-btn-pink > svg {
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .it-btn-silver > span,
+  .it-btn-pink > span {
+    position: relative;
+    z-index: 2;
   }
 
   .it-btn-silver:hover,
   .it-btn-pink:hover {
-    background-position: 100% 50%;
-    border-color: rgba(255, 214, 226, 0.6);
-    transform: translateY(-2.5px) scale(1.015);
+    background-position: 100% 55%;
+    border-color: rgba(237, 233, 254, 0.8);
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.03);
     box-shadow:
-      8px 12px 24px rgba(125, 30, 58, 0.28),
-      -5px -5px 14px rgba(255, 255, 255, 0.95),
-      0 16px 32px -8px rgba(91, 16, 40, 0.66);
+      0 9px 0 #2b054c,
+      0 18px 34px rgba(91, 33, 182, 0.52),
+      0 0 24px rgba(167, 139, 250, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
   }
 
   .it-btn-silver:hover::before,
@@ -569,30 +663,41 @@ select.glass-input {
     left: 165%;
   }
 
+  .it-btn-silver:hover::after,
+  .it-btn-pink:hover::after {
+    opacity: 1;
+  }
+
   .it-btn-silver:hover > svg,
   .it-btn-pink:hover > svg {
-    transform: translateX(3.5px);
+    transform: translateX(4px);
   }
 
   .it-btn-silver:active,
   .it-btn-pink:active {
-    transform: translateY(1px) scale(0.975);
+    transform: perspective(700px) rotateX(0deg) rotateY(0deg) translateY(3px) scale(0.985);
     box-shadow:
-      3px 4px 10px rgba(91, 16, 40, 0.36),
-      inset 0 2px 6px rgba(38, 4, 15, 0.45);
+      0 2px 0 #2e0652,
+      0 4px 10px rgba(76, 29, 149, 0.4),
+      inset 0 2px 6px rgba(24, 3, 46, 0.45);
   }
 
   .it-btn-silver:focus-visible,
   .it-btn-pink:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 3px #f8ecef,
-      0 0 0 5px #5b1028,
-      0 12px 26px -8px rgba(91, 16, 40, 0.52);
+      0 0 0 3px #f2ecfa,
+      0 0 0 5px #6d28d9,
+      0 8px 0 #2e0652,
+      0 16px 30px -6px rgba(91, 33, 182, 0.56);
   }
 
-  /* Soft raised Blush Pearl outline pill button with wine sweep fill */
+  /* 3D Extruded Lavender Pearl outline button with royal purple hover sweep */
   .it-btn-outline {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
     position: relative;
     overflow: hidden;
     isolation: isolate;
@@ -601,19 +706,22 @@ select.glass-input {
     justify-content: center;
     gap: 0.45rem;
     border-radius: 9999px;
-    background: #fcf4f6;
-    color: #5b1028;
+    background: linear-gradient(180deg, #ffffff 0%, #f3ecfc 100%);
+    color: #4c1d95;
     font-weight: 700;
-    border: 1.5px solid rgba(91, 16, 40, 0.22);
+    border: 1.5px solid rgba(91, 33, 182, 0.28);
+    transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0px);
     box-shadow:
-      6px 6px 14px #dfc5cc,
-      -6px -6px 14px #ffffff;
+      0 5px 0 #c9b9e6,
+      0 10px 20px rgba(91, 33, 182, 0.14),
+      inset 0 1px 0 #ffffff;
     transition:
-      border-color 0.24s ease,
-      color 0.24s ease,
-      box-shadow 0.24s ease,
-      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.24s ease;
+      border-color 0.22s ease,
+      color 0.22s ease,
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
   }
 
   .it-btn-outline::before {
@@ -621,7 +729,7 @@ select.glass-input {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(135deg, #3e0819 0%, #5b1028 55%, #862343 100%);
+    background: linear-gradient(135deg, #3b0764 0%, #5b21b6 52%, #7c3aed 100%);
     transform: translateY(102%);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -636,13 +744,13 @@ select.glass-input {
   }
 
   .it-btn-outline:hover {
-    border-color: #3e0819;
-    color: #fff6f8 !important;
+    border-color: #3b0764;
+    color: #faf7ff !important;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.03);
     box-shadow:
-      8px 12px 22px rgba(140, 100, 114, 0.28),
-      -6px -6px 16px #ffffff,
-      0 12px 26px -10px rgba(91, 16, 40, 0.52);
-    transform: translateY(-2.5px) scale(1.015);
+      0 9px 0 #2e0652,
+      0 18px 32px rgba(91, 33, 182, 0.38),
+      0 0 20px rgba(167, 139, 250, 0.35);
   }
 
   .it-btn-outline:hover::before {
@@ -650,50 +758,59 @@ select.glass-input {
   }
 
   .it-btn-outline:hover > svg {
-    color: #fff6f8 !important;
-    transform: translateX(3.5px);
+    color: #faf7ff !important;
+    transform: translateX(4px);
   }
 
   .it-btn-outline:active {
-    transform: translateY(1px) scale(0.975);
+    transform: perspective(700px) rotateX(0deg) rotateY(0deg) translateY(3px) scale(0.985);
     box-shadow:
-      inset 3px 3px 7px rgba(62, 8, 25, 0.35),
-      0 4px 10px -4px rgba(91, 16, 40, 0.35);
+      0 2px 0 #2e0652,
+      0 4px 10px rgba(76, 29, 149, 0.28);
   }
 
   .it-btn-outline:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 3px #f8ecef,
-      0 0 0 5px #7d1e3a;
+      0 0 0 3px #f2ecfa,
+      0 0 0 5px #7c3aed;
   }
 
-  /* Compact blush chip button with lift, sheen & press effect */
+  /* Tactile 3D chip button with extruded base, cursor tilt & pop lift */
   .it-btn-chip {
+    --rx: 0deg;
+    --ry: 0deg;
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    transform-style: preserve-3d;
+    transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0px);
+    box-shadow:
+      0 3px 0 #cfc2e8,
+      0 6px 14px rgba(76, 29, 149, 0.12);
     transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.22s ease,
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.2s ease,
       border-color 0.2s ease,
       background-color 0.2s ease;
+    will-change: transform, box-shadow;
   }
 
   .it-btn-chip:hover {
-    transform: translateY(-1.5px);
-    border-color: rgba(91, 16, 40, 0.34);
+    transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3.5px) scale(1.03);
+    border-color: rgba(124, 58, 237, 0.45);
     box-shadow:
-      6px 8px 16px #d7bac3,
-      -5px -5px 12px #ffffff;
+      0 6px 0 #b7a2e0,
+      0 12px 22px rgba(91, 33, 182, 0.24),
+      0 0 14px rgba(167, 139, 250, 0.28);
   }
 
   .it-btn-chip:active {
-    transform: translateY(1px) scale(0.97);
+    transform: perspective(600px) rotateX(0deg) rotateY(0deg) translateY(2px) scale(0.97);
     box-shadow:
-      inset 3px 3px 6px #dfc5cc,
-      inset -3px -3px 6px #ffffff;
+      0 1px 0 #b7a2e0,
+      0 3px 6px rgba(76, 29, 149, 0.18);
   }
 
   .it-btn-chip > svg {
@@ -701,21 +818,35 @@ select.glass-input {
   }
 
   .it-btn-chip:hover > svg {
-    transform: translateX(2.5px);
+    transform: translateX(3px);
+  }
+
+  .it-btn-chip-active {
+    box-shadow:
+      0 4px 0 #2e0652,
+      0 10px 20px rgba(91, 33, 182, 0.34),
+      inset 0 1px 0 rgba(237, 233, 254, 0.5) !important;
+  }
+
+  .it-btn-chip-active:hover {
+    box-shadow:
+      0 7px 0 #2b054c,
+      0 15px 28px rgba(91, 33, 182, 0.46),
+      0 0 18px rgba(167, 139, 250, 0.38) !important;
   }
 }
 
-/* Soft recessed blush neumorphic input styling */
+/* Soft recessed lavender neumorphic input styling */
 .it-input {
   width: 100%;
   border-radius: 0.875rem;
-  background: #f5e5e9;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  color: #3b101e;
+  background: #ebe3f7;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: #231144;
   padding: 0.78rem 0.95rem;
   font-size: 0.9rem;
   box-shadow:
-    inset 4px 4px 9px #dfc5cc,
+    inset 4px 4px 9px #cfc2e8,
     inset -4px -4px 9px #ffffff;
   transition:
     border-color 0.18s ease,
@@ -724,21 +855,21 @@ select.glass-input {
 }
 
 .it-input::placeholder {
-  color: #9e7784;
+  color: #8874aa;
 }
 
 .it-input:hover {
-  border-color: rgba(125, 30, 58, 0.34);
+  border-color: rgba(124, 58, 237, 0.36);
 }
 
 .it-input:focus {
   outline: none;
-  border-color: #7d1e3a;
+  border-color: #7c3aed;
   box-shadow:
-    inset 4px 4px 9px #dfc5cc,
+    inset 4px 4px 9px #cfc2e8,
     inset -4px -4px 9px #ffffff,
-    0 0 0 3px rgba(91, 16, 40, 0.16);
-  background: #f9edf0;
+    0 0 0 3px rgba(124, 58, 237, 0.2);
+  background: #f3edfc;
 }
 
 select.it-input {
@@ -753,11 +884,11 @@ select.it-input::-ms-expand {
 }
 
 select.it-input option {
-  background: #fcf4f6;
-  color: #3b101e;
+  background: #faf7ff;
+  color: #231144;
 }
 
-/* Soft edge mask to blend 3D renders seamlessly into #F8ECEF */
+/* Soft edge mask to blend 3D renders seamlessly into #F2ECFA */
 .it-hero-mask {
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 96%);
   -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 96%);

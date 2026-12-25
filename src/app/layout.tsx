@@ -18,11 +18,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "World Building — IT Solutions, Software Development & Digital Growth",
+  title: "worldbuilding — 3D Digital Experiences, Software & Growth",
   description:
-    "We transform ideas into powerful digital experiences through website development, mobile app development, custom software solutions, search engine optimization (SEO), and digital marketing.",
+    "worldbuilding transforms ideas into powerful 3D digital experiences through website development, mobile app development, custom software solutions, search engine optimization (SEO), and digital marketing.",
   keywords: [
-    "World Building",
+    "worldbuilding",
+    "3D website development",
     "IT services company",
     "website development",
     "mobile app development",
@@ -34,14 +35,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: "World Building — Building Digital Solutions. Empowering Business Growth.",
+    title: "worldbuilding — Building 3D Digital Worlds. Empowering Business Growth.",
     description:
-      "IT solutions and digital growth partner offering website development, mobile applications, custom software, SEO, and digital marketing.",
-    siteName: "World Building",
+      "IT solutions and 3D digital growth partner offering website development, mobile applications, custom software, SEO, and digital marketing.",
+    siteName: "worldbuilding",
   },
   twitter: {
     card: "summary_large_image",
-    title: "World Building — Building Digital Solutions. Empowering Business Growth.",
+    title: "worldbuilding — Building 3D Digital Worlds. Empowering Business Growth.",
     description:
       "Website development, mobile app development, custom software solutions, SEO, and digital marketing.",
   },
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5B1028",
+  themeColor: "#5B21B6",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,14 +66,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${plusJakarta.variable} ${inter.variable} bg-[#F8ECEF] text-[#3B101E] antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} bg-[#F2ECFA] text-[#231144] antialiased`}
       >
         {children}
         <Toaster
           position="bottom-right"
           toastOptions={{
             className:
-              "rounded-2xl border border-white/80 bg-[#FCF4F6] text-[#3B101E] shadow-[8px_8px_18px_#DFC5CC,-8px_-8px_18px_#FFFFFF] font-medium text-sm",
+              "rounded-2xl border border-white/85 bg-[#FAF7FF] text-[#231144] shadow-[8px_8px_20px_#CFC2E8,-8px_-8px_20px_#FFFFFF] font-medium text-sm",
           }}
         />
       </body>

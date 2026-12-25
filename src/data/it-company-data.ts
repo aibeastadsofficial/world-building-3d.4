@@ -108,16 +108,16 @@ export interface CareerRole {
 }
 
 export const COMPANY: CompanyInfo = {
-  name: "World Building",
-  monogram: "WB",
+  name: "worldbuilding",
+  monogram: "wb",
   tagline: "IT Solutions & Digital Growth",
   positioning:
     "We are an IT solutions and digital growth company helping startups, businesses and organizations build their digital presence through innovative technology and marketing solutions.",
-  heroBadge: "IT Solutions & Digital Growth",
-  heroHeadlineLine1: "Building Digital Solutions.",
+  heroBadge: "Interactive 3D · IT Solutions & Digital Growth",
+  heroHeadlineLine1: "Building 3D Digital Worlds.",
   heroHeadlineLine2: "Empowering Business Growth.",
   heroDescription:
-    "We transform ideas into powerful digital experiences through website development, mobile applications, custom software solutions, search engine optimization and digital marketing.",
+    "worldbuilding transforms ideas into immersive 3D web experiences, mobile applications, custom software solutions, search engine optimization and digital marketing.",
   contactHeading: "Let's Build Something Great Together.",
   contactSubheading:
     "Share your goals, timeline, or technical requirements. Our team reviews every enquiry and responds with clear next steps.",
